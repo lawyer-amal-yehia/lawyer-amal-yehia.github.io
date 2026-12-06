@@ -182,6 +182,8 @@ function initInstall(root = document) {
 
   // iOS لا يطلق beforeinstallprompt: نعرض الشريط بعد تفاعل قصير.
   if (isIOS) setTimeout(show, 4000);
+  // أي متصفح لا يطلق الحدث (فايرفوكس مثلًا): نعرض الشريط بتعليمات يدوية.
+  else setTimeout(() => { if (!deferred) show(); }, 6000);
 
   if (close)
     close.addEventListener('click', () => {
