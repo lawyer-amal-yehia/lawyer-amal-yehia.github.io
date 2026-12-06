@@ -101,7 +101,8 @@ export async function myProfile() {
   return rows && rows[0] ? rows[0] : null;
 }
 
-// يُستدعى من نماذج الطلبات في الموقع. يعمل بدون حساب أيضًا (user_id يبقى فارغًا).
+// يُستدعى من نماذج الطلبات في الموقع. يحاول أولًا باسم الحساب إن كان مسجّلًا،
+// ثم يحفظ الطلب كزائر (بدون ربط بحساب) حتى لا يضيع الطلب لو انتهت الجلسة أو رفض الحساب.
 export async function saveRequest(payload) {
   const s = await ensureSession();
   const row = {
@@ -110,16 +111,23 @@ export async function saveRequest(payload) {
     governorate: payload.governorate || null,
     type: payload.type,
     details: payload.details,
-    user_id: s && s.user ? s.user.id : null,
   };
-  try {
-    const prefer = s && s.user ? 'return=representation' : 'return=minimal';
-    const rows = await api('requests', { method: 'POST', body: row, prefer });
-    const saved = rows && rows[0] ? rows[0] : null;
-    return { ok: true, id: saved ? saved.id : null };
-  } catch (e) {
-    return { ok: false, error: e.message };
+  const post = (token, prefer, body) => {
+    const h = headers(token);
+    h.Prefer = prefer;
+    return fetch(SUPA_URL + '/rest/v1/requests', { method: 'POST', headers: h, body: JSON.stringify(body) });
+  };
+  if (s && s.user) {
+    const r = await post(s.access_token, 'return=representation', { ...row, user_id: s.user.id });
+    if (r.ok) {
+      const rows = await r.json().catch(() => null);
+      return { ok: true, id: rows && rows[0] ? rows[0].id : null, linked: true };
+    }
   }
+  const r2 = await post(null, 'return=minimal', { ...row, user_id: null });
+  if (r2.ok) return { ok: true, id: null, linked: false };
+  const text = await r2.text().catch(() => '');
+  return { ok: false, error: text.slice(0, 200) };
 }
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
