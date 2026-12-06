@@ -259,6 +259,9 @@ ul{margin:0;padding:0;list-style:none}
 .side-card h3{font-size:19px;margin-bottom:8px}
 .side-card p{font-size:14px;color:var(--t-mut)}
 .side-card .btn{margin-bottom:10px}
+.wa-row{justify-content:flex-start;align-items:center;text-align:start;white-space:normal;line-height:1.45;padding:13px 16px;min-height:56px}
+.wa-row span{text-align:start}
+.wa-row svg{flex:none}
 .side-tel{margin:6px 0 0;text-align:center}
 .side-tel a{font:700 17px/1 var(--sans);color:var(--t-ink);text-decoration:none;letter-spacing:.04em}
 .side-list{display:grid;gap:10px;margin:0 0 16px}
