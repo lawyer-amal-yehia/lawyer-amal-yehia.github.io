@@ -342,7 +342,8 @@ ul{margin:0;padding:0;list-style:none}
 .brand-ftr{margin-bottom:16px}
 .ftr-tag{font-size:14px;line-height:1.8;color:#9c9384;max-width:34ch}
 .ftr-human{font:700 16px/1.6 var(--serif);color:var(--gold);margin:0 0 18px}
-.ftr-social{display:flex;gap:10px}
+.ftr-social{display:flex;gap:10px;flex-wrap:wrap}
+.ftr-brand{min-width:0}
 .ftr-social a{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(201,164,76,.3);border-radius:2px;text-decoration:none;color:var(--gold-lt);font:500 12.5px/1 var(--sans)}
 .ftr-social a:hover{background:rgba(201,164,76,.12)}
 .ftr-social svg{width:15px;height:15px}
