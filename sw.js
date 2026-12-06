@@ -1,0 +1,123 @@
+// Service worker لمكتب أمل يحيى — نسخة الكاش تُحدَّث عند كل بناء.
+const VERSION = '20261206-96os';
+const CACHE = 'amal-' + VERSION;
+const OFFLINE = 'offline.html';
+const CORE = [
+  './',
+  'index.html',
+  'offline.html',
+  'requests.html',
+  'sections.html',
+  'manifest.webmanifest',
+  'assets/site.css',
+  'assets/site.js',
+  'assets/fonts/fonts.css',
+  'assets/img/favicon.svg',
+  'assets/img/icons/icon-192.png',
+  'assets/img/icons/icon-512.png'
+];
+const PAGES = [
+  "./",
+  "about.html",
+  "team.html",
+  "services.html",
+  "service-family.html",
+  "service-divorce.html",
+  "service-nafaqa.html",
+  "service-custody.html",
+  "service-inheritance.html",
+  "service-criminal.html",
+  "service-civil.html",
+  "service-commercial.html",
+  "service-companies.html",
+  "service-labor.html",
+  "service-contracts.html",
+  "service-realestate.html",
+  "service-administrative.html",
+  "service-execution.html",
+  "service-grievances.html",
+  "drafting.html",
+  "consultation.html",
+  "library.html",
+  "minute.html",
+  "power.html",
+  "booking.html",
+  "contact.html",
+  "requests.html",
+  "sections.html",
+  "privacy.html",
+  "terms.html",
+  "offline.html"
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      const all = [...new Set([...CORE, ...PAGES])];
+      await Promise.all(
+        all.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => {}))
+      );
+      await self.skipWaiting();
+    })()
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+      await self.clients.claim();
+    })()
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        try {
+          const fresh = await fetch(req);
+          const cache = await caches.open(CACHE);
+          cache.put(req, fresh.clone());
+          return fresh;
+        } catch (e) {
+          const cache = await caches.open(CACHE);
+          const hit = (await cache.match(req)) || (await cache.match(url.pathname.replace(/^\//, ''))) || (await cache.match('index.html'));
+          return hit || (await cache.match(OFFLINE)) || new Response('لا يوجد اتصال', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+        }
+      })()
+    );
+    return;
+  }
+
+  event.respondWith(
+    (async () => {
+      const cache = await caches.open(CACHE);
+      const hit = await cache.match(req);
+      if (hit) {
+        fetch(req)
+          .then((fresh) => fresh && fresh.ok && cache.put(req, fresh.clone()))
+          .catch(() => {});
+        return hit;
+      }
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        return fresh;
+      } catch (e) {
+        return (await cache.match(OFFLINE)) || new Response('', { status: 504 });
+      }
+    })()
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'skip-waiting') self.skipWaiting();
+});

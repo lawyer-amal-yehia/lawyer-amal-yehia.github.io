@@ -18,6 +18,13 @@
 <meta property="og:image" content="https://lawyer-amal-yehia.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أمل يحيى">
+<meta name="application-name" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LegalService","url":"https://lawyer-amal-yehia.github.io/","name":"مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية","description":"خبرة قانونية.. دفاع عن الحقوق.. وتمثيل قانوني على مستوى الجمهورية","telephone":["+201015748999","+201012391555"],"email":["lawyer_amal_yehia@yahoo.com","lawyer_mohammed_ali@yahoo.com"],"areaServed":{"@type":"Country","name":"مصر"},"knowsLanguage":["ar"],"sameAs":["https://www.youtube.com/@lawyer_amal_Yehia"]}</script>
@@ -26,6 +33,15 @@
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<div class="install-bar" id="install-bar" hidden>
+  <div class="wrap install-in">
+    <p><strong>ثبّت التطبيق</strong> على شاشة هاتفك للوصول السريع دون فتح المتصفح.</p>
+    <div class="install-act">
+      <button class="btn btn-gold btn-sm" type="button" id="install-go">ثبّت التطبيق</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="install-close" aria-label="إغلاق">لاحقًا</button>
+    </div>
+  </div>
+</div>
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية">
@@ -43,7 +59,7 @@
       </span>
     </a>
     <nav class="nav" id="site-nav" aria-label="القائمة الرئيسية">
-      <a href="index.html" aria-current="page">الرئيسية</a><a href="about.html">من نحن</a><a href="team.html">الفريق</a><a href="services.html">الخدمات</a><a href="drafting.html">الصياغة</a><a href="consultation.html">الاستشارات</a><a href="library.html">المكتبة</a><a href="minute.html">اعرف حقك</a><a href="contact.html">تواصل معنا</a>
+      <a href="index.html" aria-current="page">الرئيسية</a><a href="about.html">من نحن</a><a href="team.html">الفريق</a><a href="services.html">الخدمات</a><a href="drafting.html">الصياغة</a><a href="consultation.html">الاستشارات</a><a href="requests.html">اطلب خدمتك</a><a href="library.html">المكتبة</a><a href="minute.html">اعرف حقك</a><a href="contact.html">تواصل معنا</a>
       <a class="nav-wa" href="https://wa.me/201015748999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.6 3.2 1.2 3.2.8 3.8.8.6 0 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span>واتساب</span></a>
     </nav>
     <div class="hdr-act">
@@ -74,6 +90,21 @@
     <div class="strip-item"><strong>جميع المحافظات</strong><span>استقبال القضايا والتوكيلات من كل محافظات مصر</span></div>
     <div class="strip-item"><strong>مختلف المحاكم</strong><span>ترافع أمام المحاكم وفق درجات القيد والاختصاص</span></div>
     <div class="strip-item"><strong>تواصل عن بُعد</strong><span>إرسال الطلبات والمستندات إلكترونيًا متى أمكن</span></div>
+  </div>
+</section>
+
+
+<section class="sec sec-tiles" id="requests">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">اطلب الآن</p>
+      <h2>تسعة أنواع من الطلبات</h2>
+      <p>اختر نوع الطلب، اكتب بياناتك، واضغط الزر: تفتح رسالة واتساب جاهزة ترسلها بنفسك.</p>
+    </div>
+    <ul class="tile-grid">
+      <li><a class="tile" href="requests.html#consult"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6.5A8 8 0 0 1 11 4h2a8 8 0 0 1 8 8Z"/></svg><h3>طلب استشارة قانونية</h3><p>اشرح موضوعك في سطور، ونوضح لك الخطوة الأولى وما تحتاجه من مستندات.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#power"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L20 8l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></svg><h3>طلب توكيل محامٍ</h3><p>اطلب توكيلًا أو تمثيلًا أمام المحكمة، ونشرح لك خطوات التوكيل قبل أي إجراء.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#followup"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><h3>طلب متابعة قضية</h3><p>لديك قضية قائمة وتريد متابعة جلساتها أو مستنداتها؟ أرسل بياناتها.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#contract"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5"/></svg><h3>طلب صياغة عقد</h3><p>صياغة عقد واضح يحمي حقوقك: بيع، إيجار، شراكة، عمل أو غير ذلك.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#memo"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12l-4 4H4V4Z"/><path d="M8 9h8M8 13h5"/></svg><h3>طلب كتابة مذكرة قانونية</h3><p>مذكرة بدفاع أو بتظلم، مكتوبة على وقائع مستنداتك.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#claim"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 3 7 7-3 3-7-7 3-3Z"/><path d="m9 8 7 7-3 3-7-7 3-3Z"/><path d="M3 21h9"/></svg><h3>طلب كتابة صحيفة دعوى</h3><p>صحيفة دعوى مكتملة الأركان، جاهزة للتقديم.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#review"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><h3>طلب مراجعة مستندات</h3><p>راجع عقدًا أو إنذارًا أو حكمًا قبل التوقيع أو الرد. أرسل وصف المستند أولًا.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="requests.html#appointment"><svg class="req-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg><h3>حجز موعد مع المحامي</h3><p>حدد اليوم والوقت المناسبين، ونؤكد لك الموعد على واتساب.</p><span class="tile-more">افتح النموذج <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li><li><a class="tile" href="https://wa.me/201015748999" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.6 3.2 1.2 3.2.8 3.8.8.6 0 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><h3>التواصل المباشر عبر واتساب</h3><p>افتح محادثة واتساب مباشرة مع المكتب.</p><span class="tile-more">افتح واتساب <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></span></a></li>
+    </ul>
+    <p class="tile-note"><a class="link-gold" href="requests.html">كل الطلبات في صفحة واحدة <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></a></p>
   </div>
 </section>
 
@@ -327,7 +358,7 @@
     </div>
     <div class="ftr-col">
       <h2>الصفحات</h2>
-      <ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="team.html">الفريق</a></li><li><a href="services.html">الخدمات</a></li><li><a href="drafting.html">الصياغة والأعمال القانونية</a></li><li><a href="consultation.html">الاستشارات</a></li><li><a href="library.html">المكتبة القانونية والمقالات</a></li><li><a href="minute.html">اعرف حقك في دقيقة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul>
+      <ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">من نحن</a></li><li><a href="team.html">الفريق</a></li><li><a href="services.html">الخدمات</a></li><li><a href="drafting.html">الصياغة والأعمال القانونية</a></li><li><a href="consultation.html">الاستشارات</a></li><li><a href="requests.html">اطلب خدمتك</a></li><li><a href="library.html">المكتبة القانونية والمقالات</a></li><li><a href="minute.html">اعرف حقك في دقيقة</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a href="requests.html">اطلب خدمتك</a></li><li><a href="sections.html">أقسام المكتب</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">شروط الاستخدام</a></li></ul>
     </div>
     <div class="ftr-col">
       <h2>الخدمات</h2>

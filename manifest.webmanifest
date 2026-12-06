@@ -1,0 +1,26 @@
+{
+  "name": "أمل يحيى للمحاماة",
+  "short_name": "أمل يحيى",
+  "description": "مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية: طلبات، استشارات، صياغة، وأقسام المكتب.",
+  "id": "/",
+  "start_url": "./",
+  "scope": "./",
+  "dir": "rtl",
+  "lang": "ar",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#0b0b0b",
+  "background_color": "#f1e7d4",
+  "categories": ["business", "legal", "productivity"],
+  "icons": [
+    { "src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "اطلب خدمتك", "url": "requests.html", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "أقسام المكتب", "url": "sections.html", "icons": [{ "src": "assets/img/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "تواصل واتساب", "url": "contact.html" }
+  ]
+}
