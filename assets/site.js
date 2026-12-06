@@ -170,6 +170,23 @@ function initLibrary(root = document) {
   apply();
 }
 
+function initTemplates(root = document) {
+  const cats = Array.from(root.querySelectorAll('.tpl-cat'));
+  if (!cats.length) return;
+  const openOne = (target) => {
+    cats.forEach((c) => {
+      if (c !== target && c.open) c.open = false;
+    });
+  };
+  cats.forEach((cat) => {
+    if (cat.dataset.bound) return;
+    cat.dataset.bound = '1';
+    cat.addEventListener('toggle', () => {
+      if (cat.open) openOne(cat);
+    });
+  });
+}
+
 function initInstall(root = document) {
   const bar = root.querySelector('#install-bar');
   const go = root.querySelector('#install-go');
@@ -255,6 +272,7 @@ export function initSite(root = document) {
   initNav(root);
   initAuthPages();
   initAds(root);
+  initTemplates(root);
   initForms(root);
   initLibrary(root);
   initInstall(root);

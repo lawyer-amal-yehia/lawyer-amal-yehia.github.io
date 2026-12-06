@@ -575,3 +575,27 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .tpl-ext-go{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#faf6ec;border:1px solid rgba(201,164,76,.45);color:#a9803a}
 .tpl-ext-go svg{width:17px;height:17px}
 @media (max-width:560px){.tpl-ext{padding:14px;gap:12px}.tpl-ext-txt strong{font-size:16px}.tpl-ext-txt span{font-size:14px}}
+
+/* أزرار أنواع المستندات (صفحة الصيغ) */
+.tpl-cats{display:grid;gap:11px;margin:0 0 6px}
+.tpl-cat{background:#fff;border:1px solid rgba(33,29,24,.14);border-radius:3px;overflow:hidden}
+.tpl-cat-btn{display:flex;align-items:center;gap:12px;min-height:58px;padding:15px 18px;cursor:pointer;list-style:none;font:700 16.5px/1.45 var(--sans);color:var(--t-ink);transition:background .18s ease,color .18s ease}
+.tpl-cat-btn::-webkit-details-marker{display:none}
+.tpl-cat-btn::marker{content:''}
+.tpl-cat-btn:hover{background:#faf6ec}
+.tpl-cat-btn:focus-visible{outline:2px solid #c39a45;outline-offset:-3px}
+.tpl-cat-lbl{flex:1;text-align:start}
+.tpl-cat-n{flex:none;min-width:32px;height:25px;display:inline-flex;align-items:center;justify-content:center;padding:0 9px;border-radius:999px;background:#faf6ec;border:1px solid rgba(201,164,76,.45);font:600 13px/1 var(--sans);color:#8a6a2c}
+.tpl-cat-arrow{flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:#a9803a;transition:transform .2s ease,color .18s ease}
+.tpl-cat-arrow svg{width:19px;height:19px}
+.tpl-cat[open]>.tpl-cat-btn{background:#0b0b0c;color:#e8d39a;border-bottom:1px solid rgba(201,164,76,.45)}
+.tpl-cat[open]>.tpl-cat-btn:hover{background:#0b0b0c}
+.tpl-cat[open]>.tpl-cat-btn .tpl-cat-n{background:rgba(232,211,154,.16);border-color:rgba(232,211,154,.35);color:#e8d39a}
+.tpl-cat[open]>.tpl-cat-btn .tpl-cat-arrow{transform:rotate(180deg);color:#e8d39a}
+.tpl-cat-body{padding:6px 18px 18px;display:grid;gap:24px}
+.tpl-cat-body .tpl-group{margin:0}
+.tpl-empty{margin:16px 0 4px;color:var(--t-mut);font-size:15.5px;line-height:1.8}
+@media (max-width:560px){
+  .tpl-cat-btn{padding:14px;gap:10px;font-size:15.5px;min-height:56px}
+  .tpl-cat-body{padding:4px 12px 14px;gap:20px}
+}
