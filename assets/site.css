@@ -495,11 +495,12 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .soc-links a:hover,.soc-links a:focus-visible{background:rgba(201,164,76,.14)}
 .soc-links svg{width:14px;height:14px;flex:none}
 @media (max-width:520px){
-  .soc-in{justify-content:flex-start;gap:8px}
+  .soc-in{justify-content:center;gap:8px;padding-block:6px}
   .soc-lbl{display:none}
-  .soc-links{gap:5px}
-  .soc-links a{padding:6px 8px;font-size:11.5px}
-  .soc-links svg{width:13px;height:13px}
+  .soc-links{gap:6px}
+  .soc-links a{padding:8px 11px}
+  .soc-links a span{display:none}
+  .soc-links svg{width:16px;height:16px}
 }
 
 /* ---------- الحسابات ولوحة العميل ولوحة الإدارة ---------- */
