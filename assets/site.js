@@ -1,4 +1,6 @@
 // تفاعلات الموقع: قائمة الموبايل، نماذج الطلبات، المكتبة، التثبيت، والعمل دون اتصال.
+import { initAuthPages, saveRequest } from './app.js';
+
 const WA_NUMBER = '201015748999';
 
 function initNav(root = document) {
@@ -54,7 +56,7 @@ function initForms(root = document) {
       return false;
     };
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const data = new FormData(form);
       const val = (k) => (data.get(k) || '').toString().trim();
@@ -67,6 +69,7 @@ function initForms(root = document) {
 
       const rows = [];
       let url;
+      let savedNote = '';
 
       if (isRequest) {
         const title = form.dataset.reqTitle || 'طلب من التطبيق';
@@ -79,6 +82,13 @@ function initForms(root = document) {
           return fail(extraSel, 'اكتب ' + (form.querySelector('label[for="' + extraSel.id + '"]')?.textContent || 'هذا الحقل') + '.');
         }
         if (details.length < 10) return fail(form.querySelector('[name="details"]'), 'اكتب تفاصيل الطلب (١٠ أحرف على الأقل).');
+
+        // تسجيل الطلب في متابعة المكتب (قاعدة البيانات) قبل فتح واتساب
+        if (status) { status.classList.remove('is-err'); status.textContent = 'جارٍ تسجيل الطلب…'; }
+        const saved = await saveRequest({ name, phone, governorate: gov, type: title, details });
+        savedNote = saved.ok
+          ? 'تم تسجيل الطلب برقم ' + saved.id + ' في متابعة المكتب. '
+          : 'تعذّر تسجيل الطلب في المتابعة، لكن نسخة واتساب جاهزة. ';
 
         rows.push(title);
         rows.push('----------------');
@@ -118,7 +128,7 @@ function initForms(root = document) {
       if (!win) window.location.href = url;
       if (status) {
         status.classList.remove('is-err');
-        status.textContent = 'تم تجهيز الرسالة في واتساب. اضغط إرسال هناك ليصل الطلب.';
+        status.textContent = savedNote + 'تم تجهيز نسخة في واتساب: اضغط إرسال هناك لتوصل للمكتب فورًا.';
       }
     });
   });
@@ -224,6 +234,7 @@ function initYear(root = document) {
 
 export function initSite(root = document) {
   initNav(root);
+  initAuthPages();
   initForms(root);
   initLibrary(root);
   initInstall(root);
