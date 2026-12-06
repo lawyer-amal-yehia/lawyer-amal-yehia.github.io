@@ -87,7 +87,7 @@ function initForms(root = document) {
         if (status) { status.classList.remove('is-err'); status.textContent = 'جارٍ تسجيل الطلب…'; }
         const saved = await saveRequest({ name, phone, governorate: gov, type: title, details });
         savedNote = saved.ok
-          ? 'تم تسجيل الطلب برقم ' + saved.id + ' في متابعة المكتب. '
+          ? 'تم تسجيل الطلب' + (saved.id ? ' برقم ' + saved.id : '') + ' في متابعة المكتب. '
           : 'تعذّر تسجيل الطلب في المتابعة، لكن نسخة واتساب جاهزة. ';
 
         rows.push(title);

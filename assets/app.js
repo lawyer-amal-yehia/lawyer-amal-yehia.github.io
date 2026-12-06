@@ -113,7 +113,8 @@ export async function saveRequest(payload) {
     user_id: s && s.user ? s.user.id : null,
   };
   try {
-    const rows = await api('requests', { method: 'POST', body: row, prefer: 'return=representation' });
+    const prefer = s && s.user ? 'return=representation' : 'return=minimal';
+    const rows = await api('requests', { method: 'POST', body: row, prefer });
     const saved = rows && rows[0] ? rows[0] : null;
     return { ok: true, id: saved ? saved.id : null };
   } catch (e) {
