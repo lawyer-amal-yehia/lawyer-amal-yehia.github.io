@@ -521,3 +521,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .adm-forms{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
 .adm-mini{margin-top:14px;display:grid;gap:6px;font-size:13px;color:var(--t-mut);list-style:none;padding:0}
 @media (max-width:760px){.adm-forms{grid-template-columns:1fr}}
+
+.follow-line{font-size:14px;color:var(--t-mut);margin:0 0 22px;padding:12px 16px;border:1px solid rgba(201,164,76,.3);border-radius:2px;background:#fff}
+.follow-line a{font-weight:600}
