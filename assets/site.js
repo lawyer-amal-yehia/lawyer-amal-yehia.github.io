@@ -1,5 +1,6 @@
 // تفاعلات الموقع: قائمة الموبايل، نماذج الطلبات، المكتبة، التثبيت، والعمل دون اتصال.
 import { initAuthPages, saveRequest } from './app.js';
+import { ADS } from './ads.js';
 
 const WA_NUMBER = '201015748999';
 
@@ -220,6 +221,24 @@ function initInstall(root = document) {
     });
 }
 
+function initAds(root = document) {
+  root.querySelectorAll('.ad-slot').forEach((slot) => {
+    const body = slot.querySelector('.ad-body');
+    const code = ((ADS && ADS[slot.dataset.adSlot]) || '').trim();
+    if (!body || !code) return; // يبقى مخفيًا: لا مستطيل فارغ ولا فراغ في التصميم
+    const tpl = document.createElement('template');
+    tpl.innerHTML = code;
+    tpl.content.querySelectorAll('script').forEach((old) => {
+      const sc = document.createElement('script');
+      Array.from(old.attributes).forEach((at) => sc.setAttribute(at.name, at.value));
+      sc.textContent = old.textContent;
+      old.replaceWith(sc);
+    });
+    body.appendChild(tpl.content);
+    slot.hidden = false;
+  });
+}
+
 function initSW() {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
@@ -235,6 +254,7 @@ function initYear(root = document) {
 export function initSite(root = document) {
   initNav(root);
   initAuthPages();
+  initAds(root);
   initForms(root);
   initLibrary(root);
   initInstall(root);
