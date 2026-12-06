@@ -1,5 +1,5 @@
 // Service worker لمكتب أمل يحيى — نسخة الكاش تُحدَّث عند كل بناء.
-const VERSION = '20261206-goxp';
+const VERSION = '20261206-n0k9';
 const CACHE = 'amal-' + VERSION;
 const OFFLINE = 'offline.html';
 const CORE = [
