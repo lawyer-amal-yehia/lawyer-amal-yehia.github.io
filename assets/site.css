@@ -537,3 +537,31 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .ad-side{margin:0 0 16px;width:100%}
 .ad-side .ad-body{padding:8px}
 @media (max-width:520px){.ad-slot{margin:24px 0}.ad-body{padding:8px}}
+
+/* ---------- صيغ الدعاوى والمذكرات ---------- */
+.tpl-intro{max-width:70ch;font-size:16.5px;line-height:1.85;color:var(--t-mut);margin:0 0 26px}
+.tpl-chips{display:flex;flex-wrap:wrap;gap:9px;list-style:none;margin:0 0 30px;padding:0}
+.tpl-chips li,.tpl-chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border:1px solid rgba(201,164,76,.45);border-radius:999px;background:#fff;color:var(--t-ink);font:600 14px/1 var(--sans);text-decoration:none}
+.tpl-chips a:hover{border-color:#c39a45;background:#faf6ec}
+.tpl-groups{display:grid;gap:34px}
+.tpl-group{scroll-margin-top:100px}
+.tpl-h{font-size:22px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid rgba(201,164,76,.35)}
+.tpl-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.tpl-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;background:#fff;border:1px solid rgba(33,29,24,.12);border-radius:3px}
+.tpl-name{font:600 16px/1.6 var(--sans);color:var(--t-ink)}
+.tpl-dl{display:flex;gap:8px;flex:none}
+.tpl-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:2px;background:linear-gradient(180deg,#e0c184,#c39a45);color:#161208;font:600 14px/1 var(--sans);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.tpl-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -16px rgba(201,164,76,.9)}
+.tpl-btn svg{width:17px;height:17px;flex:none}
+.tpl-btn-line{background:#fff;border-color:rgba(201,164,76,.55);color:var(--t-ink)}
+.tpl-btn-line:hover{background:#faf6ec}
+.tpl-soon{padding:30px 24px;background:#fff;border:1px solid rgba(33,29,24,.12);border-radius:3px;text-align:center;margin:0 0 22px}
+.tpl-soon h2{font-size:22px;margin:0 0 10px}
+.tpl-soon p{color:var(--t-mut);font-size:15.5px;line-height:1.8;margin:0 0 16px}
+.tpl-soon .tpl-chips{justify-content:center;margin:0}
+@media (max-width:560px){
+  .tpl-row{flex-direction:column;align-items:stretch;gap:11px;padding:14px}
+  .tpl-dl{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .tpl-btn{min-height:48px;width:100%}
+  .tpl-h{font-size:20px}
+}
