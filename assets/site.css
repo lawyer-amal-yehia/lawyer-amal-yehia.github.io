@@ -669,3 +669,9 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .faq-item{background:#fff;border:1px solid rgba(33,29,24,.12);border-inline-start:3px solid var(--gold);padding:18px 20px}
 .faq-item h3{font-size:17.5px;margin:0 0 6px}
 .faq-item p{margin:0;font-size:14.8px;line-height:1.9;color:var(--t-mut)}
+.pay-methods{margin-top:26px;border:1px solid rgba(201,164,76,.35);background:var(--ink-2);padding:22px}
+.pay-methods h3{font-size:17px;color:var(--t-inv);margin:0 0 14px}
+.pay-list{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.pay-list li{display:inline-flex;align-items:center;gap:9px;background:var(--beige);color:#2b2417;font-weight:700;font-size:14.5px;padding:9px 15px;border:1px solid rgba(201,164,76,.55)}
+.pay-list li::before{content:"";width:8px;height:8px;background:var(--gold-dp);transform:rotate(45deg)}
+.pay-methods p{margin:0;font-size:14px;line-height:1.85;color:var(--t-inv-mut)}
