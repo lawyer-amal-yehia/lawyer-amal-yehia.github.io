@@ -599,3 +599,20 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   .tpl-cat-btn{padding:14px;gap:10px;font-size:15.5px;min-height:56px}
   .tpl-cat-body{padding:4px 12px 14px;gap:20px}
 }
+
+/* posters gallery + poster page */
+.posters{background:var(--beige)}
+.posters-lead{color:var(--t-mut);margin:0 0 24px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.pcard{display:block;background:var(--ink);border:1px solid var(--gold-line);color:var(--t-inv);text-decoration:none;overflow:hidden}
+.pcard img{display:block;width:100%;height:auto}
+.pcard-t{display:block;padding:12px 14px;font-weight:700;font-size:15px;line-height:1.6;border-top:1px solid var(--gold-line)}
+.pcard:hover .pcard-t{color:var(--gold-lt)}
+.poster-fig{margin:20px 0 30px;text-align:center}
+.poster-fig img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto;border:1px solid var(--gold-line);box-shadow:var(--shadow)}
+.poster-text{background:#fff;border:1px solid rgba(33,29,24,.12);border-top:3px solid var(--gold);padding:22px 20px;margin-bottom:28px;user-select:text}
+.poster-text h2{font-size:19px;margin:20px 0 8px;color:var(--gold-dp)}
+.poster-text h2.poster-text-h{margin-top:0;color:var(--t-ink);border-bottom:1px solid var(--gold-line);padding-bottom:8px}
+.poster-text h2:nth-of-type(2){margin-top:8px}
+.poster-text p{margin:0 0 10px;line-height:2}
+.poster-act{display:flex;flex-wrap:wrap;gap:12px}
