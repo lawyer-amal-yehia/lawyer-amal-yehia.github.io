@@ -1,0 +1,134 @@
+/* ============================================================
+   المكتبة القانونية الإلكترونية — تنسيقات مستقلة
+   تُحمَّل بعد site.css، ولا تغيّر أي نمط قائم في الموقع
+   ============================================================ */
+
+/* ---------- هيرو المكتبة ---------- */
+.lib-hero{background:radial-gradient(120% 100% at 88% 0%,rgba(201,164,76,.26),transparent 62%),var(--ink)}
+.lib-hero h1{max-width:26ch}
+.lib-hero .phero-lead{max-width:64ch}
+
+/* ---------- شريط الأرقام ---------- */
+.lib-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(33,29,24,.12);border-bottom:1px solid rgba(33,29,24,.1)}
+.lib-stat{background:var(--beige);padding:26px 22px;text-align:center}
+.lib-stat b{display:block;font:700 26px/1.2 var(--serif);color:#3a2f1d}
+.lib-stat span{font:400 13px/1.6 var(--sans);color:var(--t-mut)}
+@media (max-width:720px){.lib-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- فلاتر المجموعات ---------- */
+.lib-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.lib-chips a{font:600 13.5px/1 var(--sans);color:#6b5320;background:#fff;border:1px solid rgba(201,164,76,.5);padding:11px 15px;text-decoration:none;border-radius:2px}
+.lib-chips a:hover{background:var(--beige);border-color:var(--gold)}
+.lib-chips a b{font-weight:700;color:#a89a80;margin-inline-start:6px}
+
+/* ---------- مجموعات وكروت الكتب ---------- */
+.lib-cat{margin-top:64px;scroll-margin-top:96px}
+.lib-cat:first-of-type{margin-top:24px}
+.lib-cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid rgba(33,29,24,.14);padding-bottom:16px;margin-bottom:26px}
+.lib-cat-head h2{font-size:clamp(22px,2.6vw,30px);margin:0}
+.lib-cat-head p{margin:6px 0 0;font-size:14.5px;color:var(--t-mut);max-width:62ch}
+.lib-cat-n{font:700 12px/1 var(--sans);letter-spacing:.18em;color:var(--gold-dp);white-space:nowrap}
+
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:22px}
+
+.book{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(33,29,24,.12);border-radius:3px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.book:hover{transform:translateY(-3px);border-color:rgba(201,164,76,.75);box-shadow:0 26px 50px -34px rgba(10,10,11,.45)}
+.book-cover{display:block;position:relative;aspect-ratio:1/1.414;background:linear-gradient(160deg,#17171a,#0c0c0d);overflow:hidden}
+.book-cover img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.book-cover::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(201,164,76,.18);pointer-events:none}
+.book-body{display:flex;flex-direction:column;gap:9px;padding:18px 18px 20px;flex:1}
+.book-cat{font:700 10.5px/1.4 var(--sans);letter-spacing:.12em;color:var(--gold-dp);margin:0}
+.book h3{font-size:18px;line-height:1.45;margin:0}
+.book h3 a{color:inherit;text-decoration:none}
+.book h3 a:hover{color:var(--gold-dp)}
+.book-sub{font-size:13px;line-height:1.7;color:var(--t-mut);margin:0}
+.book-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid rgba(33,29,24,.1)}
+.book-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font:600 12px/1 var(--sans);color:var(--t-mut)}
+.book-meta .pgs{color:#3a2f1d}
+.book-act{display:flex;gap:8px}
+.book-act .btn{flex:1;min-height:42px;padding:0 12px;font-size:13px}
+.book-price{font:700 12.5px/1.3 var(--sans);color:var(--gold-dp);text-align:center;margin:0}
+
+/* ---------- صفحة الكتاب ---------- */
+.book-hero{background:radial-gradient(120% 100% at 90% 0%,rgba(201,164,76,.2),transparent 60%),var(--ink);padding:52px 0 60px}
+.book-top{display:grid;grid-template-columns:320px 1fr;gap:52px;align-items:start}
+.book-shot{position:relative;border:1px solid rgba(201,164,76,.35);padding:10px;background:rgba(255,255,255,.03)}
+.book-shot img{width:100%;height:auto;display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.book-info h1{font-size:clamp(24px,3.4vw,38px);color:#fff;margin:0 0 14px;line-height:1.35}
+.book-info .book-sub{color:#cfc7b8;font-size:15.5px;line-height:1.8;margin:0 0 26px}
+.book-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(201,164,76,.22);border:1px solid rgba(201,164,76,.22);margin:0 0 26px}
+.book-specs div{background:rgba(10,10,11,.55);padding:14px 16px}
+.book-specs dt{font:600 11px/1.4 var(--sans);letter-spacing:.1em;color:var(--t-inv-mut);margin:0 0 5px}
+.book-specs dd{margin:0;font:700 14.5px/1.5 var(--sans);color:#efe9dd}
+.book-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.book-cta .btn[disabled],.buybox .btn[disabled]{opacity:.55;cursor:not-allowed;filter:saturate(.4)}
+.book-priceline{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--t-inv-mut)}
+.book-priceline b{color:var(--gold-lt)}
+@media (max-width:860px){
+  .book-top{grid-template-columns:1fr;gap:30px}
+  .book-shot{max-width:260px;margin:0 auto}
+  .book-specs{grid-template-columns:1fr}
+}
+
+/* ---------- متن صفحة الكتاب ---------- */
+.book-cols{display:grid;grid-template-columns:1fr 330px;gap:56px;align-items:start}
+.book-main h2{font-size:clamp(21px,2.4vw,27px);margin:0 0 14px}
+.book-main h2+h2,.book-main .topics-h{margin-top:38px}
+.book-main p{font-size:16px;line-height:1.95;color:#3d372f}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px 26px;margin:0}
+.topics li{position:relative;padding-inline-start:22px;font-size:15px;line-height:1.8;color:#3d372f}
+.topics li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg)}
+@media (max-width:960px){.book-cols{grid-template-columns:1fr;gap:36px}}
+
+/* ---------- صندوق الشراء ---------- */
+.buybox{position:sticky;top:96px;background:#fff;border:1px solid rgba(33,29,24,.12);border-top:3px solid var(--gold);padding:24px 22px;box-shadow:0 22px 50px -38px rgba(10,10,11,.5)}
+.buybox h3{font-size:20px;margin:0 0 16px}
+.buy-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid rgba(33,29,24,.1);font-size:14px;color:var(--t-mut)}
+.buy-row b{font:700 15px/1.4 var(--sans);color:#211d18}
+.buy-price{font:700 22px/1 var(--serif);color:var(--gold-dp)}
+.buybox .btn{width:100%;margin-top:6px}
+.buybox .btn-line{margin-top:10px}
+.buy-note{font-size:12.5px;line-height:1.75;color:var(--t-mut);margin:14px 0 0;text-align:center}
+.buy-feats{display:grid;gap:8px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(33,29,24,.1)}
+.buy-feats li{position:relative;padding-inline-start:20px;font-size:13px;color:var(--t-mut);line-height:1.7}
+.buy-feats li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--gold-dp);font-weight:700}
+@media (max-width:960px){.buybox{position:static}}
+
+/* ---------- كارت الفهرس المجاني ---------- */
+.freecard{display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center;background:#fff;border:1px solid rgba(201,164,76,.5);padding:24px}
+.freecard img{width:100%;height:auto;border:1px solid rgba(33,29,24,.12)}
+.freecard h3{font-size:24px;margin:0 0 8px}
+.freecard p{font-size:14.5px;line-height:1.85;color:var(--t-mut);margin:0 0 16px}
+@media (max-width:720px){.freecard{grid-template-columns:1fr;gap:20px}.freecard img{max-width:170px}}
+
+/* ---------- كتب ذات صلة ---------- */
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.rel{display:flex;gap:14px;align-items:flex-start;background:var(--card-bg,#fff);border:1px solid var(--card-bd,rgba(33,29,24,.12));padding:12px;text-decoration:none;color:inherit}
+.rel:hover{border-color:rgba(201,164,76,.8)}
+.rel img{width:62px;height:auto;flex:none;border:1px solid rgba(33,29,24,.1)}
+.rel b{display:block;font:700 14px/1.5 var(--sans);margin-bottom:4px}
+.rel span{font-size:12px;color:var(--card-mut,var(--t-mut))}
+
+/* ---------- كارت أفقي للمجموعة اللي فيها كتاب واحد ---------- */
+.lib-grid.single{grid-template-columns:minmax(0,660px)}
+.lib-grid.single .book{flex-direction:row;align-items:stretch}
+.lib-grid.single .book-cover{width:232px;flex:none;aspect-ratio:auto}
+.lib-grid.single .book-cover img{height:100%;object-fit:cover}
+.lib-grid.single .book-body{justify-content:center;padding:22px 24px}
+
+/* ---------- الموبايل: شبكة عمودين ---------- */
+@media (max-width:640px){
+  .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .book-body{padding:12px 12px 14px;gap:6px}
+  .book-cat{font-size:9px;letter-spacing:.06em}
+  .book h3{font-size:14.5px;line-height:1.4}
+  .book-sub{font-size:11.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .book-act{flex-direction:column}
+  .book-act .btn{min-height:38px;font-size:12px}
+  .book-meta{font-size:11px}
+  .book-price{font-size:11px}
+  .lib-grid.single{grid-template-columns:1fr}
+  .lib-grid.single .book{flex-direction:row}
+  .lib-grid.single .book-cover{width:150px}
+  .lib-grid.single .book-body{padding:14px}
+}

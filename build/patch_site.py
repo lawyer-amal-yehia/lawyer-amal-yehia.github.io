@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+"""يضيف لينك المكتبة الإلكترونية لكل صفحات الموقع + يحدّث الخريطة والـSW."""
+import json, pathlib, re
+
+SITE = pathlib.Path(__file__).resolve().parent.parent
+D = json.loads((SITE / 'build/ebooks.json').read_text('utf-8'))
+NEW_NAV = '<a href="library.html">المكتبة</a><a href="ebooks.html">المكتبة الإلكترونية</a>'
+NEW_NAV_CUR = '<a href="library.html" aria-current="page">المكتبة</a><a href="ebooks.html">المكتبة الإلكترونية</a>'
+ADDED = '<a href="ebooks.html">المكتبة الإلكترونية</a>'
+FOOT_OLD = '<li><a href="library.html">المكتبة القانونية والمقالات</a></li>'
+FOOT_NEW = FOOT_OLD + '<li><a href="ebooks.html">المكتبة القانونية الإلكترونية (كتب)</a></li>'
+
+new_pages = {'ebooks.html'} | {f"ebook-{b['slug']}.html" for b in D['books']}
+changed, skipped = [], []
+for p in sorted(SITE.glob('*.html')):
+    if p.name in new_pages:
+        continue
+    s = p.read_text('utf-8')
+    o = s
+    if ADDED not in s:
+        s = s.replace('<a href="library.html" aria-current="page">المكتبة</a>', NEW_NAV_CUR, 1)
+        s = s.replace('<a href="library.html">المكتبة</a>', NEW_NAV, 1)
+        s = s.replace(FOOT_OLD, FOOT_NEW, 1)
+    if s != o:
+        p.write_text(s, 'utf-8')
+        changed.append(p.name)
+    else:
+        skipped.append(p.name)
+print('changed', len(changed), changed)
+print('unchanged', len(skipped), skipped)
+
+sm = SITE / 'sitemap.xml'
+s = sm.read_text('utf-8')
+urls = ['ebooks.html'] + [f"ebook-{b['slug']}.html" for b in D['books']]
+add = ''.join(f'  <url><loc>https://lawyer-amal-yehia.github.io/{u}</loc><lastmod>2026-12-08</lastmod></url>\n' for u in urls)
+if 'ebooks.html</loc>' not in s:
+    s = s.replace('</urlset>', add + '</urlset>')
+    sm.write_text(s, 'utf-8')
+print('sitemap urls', s.count('<url>'))
+
+sw = SITE / 'sw.js'
+s = sw.read_text('utf-8')
+s = s.replace("const VERSION = '20261208-seo7';", "const VERSION = '20261208-ebooks1';")
+if '"ebooks.html"' not in s:
+    s = s.replace('  "library.html",', '  "library.html",\n  "ebooks.html",')
+sw.write_text(s, 'utf-8')
+print('sw version', re.search(r"VERSION = '([^']+)'", s).group(1))

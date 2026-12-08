@@ -681,3 +681,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .pay-list li{display:inline-flex;align-items:center;gap:9px;background:var(--beige);color:#2b2417;font-weight:700;font-size:14.5px;padding:9px 15px;border:1px solid rgba(201,164,76,.55)}
 .pay-list li::before{content:"";width:8px;height:8px;background:var(--gold-dp);transform:rotate(45deg)}
 .pay-methods p{margin:0;font-size:14px;line-height:1.85;color:var(--t-inv-mut)}
+
+/* --- ملاءمة شريط التنقل للشاشات المتوسطة بعد إضافة «المكتبة الإلكترونية» --- */
+@media (min-width:1201px) and (max-width:1460px){
+  .hdr-in{gap:16px}
+  .nav{gap:12px}
+  .nav a{font-size:12.6px}
+  .hdr-act .btn{font-size:13px;padding:0 15px}
+}
