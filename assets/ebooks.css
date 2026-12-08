@@ -63,8 +63,8 @@
 .book-specs dd{margin:0;font:700 14.5px/1.5 var(--sans);color:#efe9dd}
 .book-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .book-cta .btn[disabled],.buybox .btn[disabled]{opacity:.55;cursor:not-allowed;filter:saturate(.4)}
-.book-priceline{margin:16px 0 0;font-size:13.5px;line-height:1.8;color:var(--t-inv-mut)}
-.book-priceline b{color:var(--gold-lt)}
+.book-priceline{margin:16px 0 0;font-size:14px;line-height:1.85;color:#cfc7b8}
+.book-priceline b{color:#e9d199;font-size:17px;letter-spacing:.01em}
 @media (max-width:860px){
   .book-top{grid-template-columns:1fr;gap:30px}
   .book-shot{max-width:260px;margin:0 auto}

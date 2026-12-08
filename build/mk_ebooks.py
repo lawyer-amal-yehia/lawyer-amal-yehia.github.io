@@ -77,7 +77,7 @@ def head(title, desc, url, image='assets/img/og-card.jpg', extra_ld=None):
 <meta name="apple-mobile-web-app-title" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261208e">
-<link rel="stylesheet" href="assets/ebooks.css?v=20261208d">
+<link rel="stylesheet" href="assets/ebooks.css?v=20261208e">
 {ld}</head>
 <body>
 """
