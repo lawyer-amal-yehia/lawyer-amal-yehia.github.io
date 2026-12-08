@@ -80,7 +80,8 @@ ul{margin:0;padding:0;list-style:none}
 .btn-gold:hover{transform:translateY(-1px);box-shadow:0 18px 40px -18px rgba(201,164,76,.95)}
 .btn-line{border-color:var(--gold-line);color:var(--gold-dp);background:transparent}
 .btn-line:hover{background:rgba(201,164,76,.1)}
-.sec-dark .btn-line,.sec-minute .btn-line{color:var(--gold-lt);border-color:rgba(201,164,76,.45)}
+.sec-dark .btn-line,.sec-minute .btn-line,.ctaband .btn-line{color:var(--gold-lt);border-color:rgba(201,164,76,.45)}
+.sec-dark .scard-n,.sec-dark .scard-more{color:var(--gold)}
 .sec-dark .btn-line:hover{background:rgba(201,164,76,.14)}
 .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.1)}
