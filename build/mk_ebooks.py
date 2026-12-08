@@ -76,7 +76,7 @@ def head(title, desc, url, image='assets/img/og-card.jpg', extra_ld=None):
 <meta name="apple-mobile-web-app-title" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261208e">
-<link rel="stylesheet" href="assets/ebooks.css?v=20261208b">
+<link rel="stylesheet" href="assets/ebooks.css?v=20261208c">
 {ld}</head>
 <body>
 """
@@ -103,6 +103,20 @@ def pageurl(b):
 
 
 # ---------------------------------------------------------------- card
+def notice_box(b):
+    n = b.get('notice')
+    if not n:
+        return ''
+    return f'<p class="book-notice"><b>تنبيه:</b> {html.escape(n)}</p>'
+
+
+def notice_card(b):
+    n = b.get('notice')
+    if not n:
+        return ''
+    return f'<p class="book-notice-sm">{html.escape(n)}</p>'
+
+
 def card(b):
     c = CATS[b['cat']]
     price = 'مجانًا' if not b['price'] else 'السعر يُعلن قريبًا'
@@ -117,6 +131,7 @@ def card(b):
     <p class="book-cat">{html.escape(c['name'])}</p>
     <h3><a href="{pageurl(b)}">{html.escape(b['short'])}</a></h3>
     <p class="book-sub">{html.escape(b['subtitle'])}</p>
+    {notice_card(b)}
     <div class="book-foot">
       <p class="book-meta"><span class="pgs">{ar(b['pages'])} صفحة</span><span>PDF</span></p>
       <div class="book-act">{preview_btn}{buy_btn}</div>
@@ -158,17 +173,17 @@ def build_landing():
   <div class="wrap">
     <p class="eyebrow">منتجات المكتب</p>
     <h1>المكتبة القانونية الإلكترونية</h1>
-    <p class="phero-lead">ثمانية عشر كتابًا في القانون المصري، أعدّها المكتب لتكون مرجعًا يُفتح أثناء العمل: نصوص القوانين الرسمية كاملة مادة بمادة، ومجلدات شرح عملية تربط نص المادة بالتطبيق، وكل كتاب ملف PDF يفتح على الموبايل والكمبيوتر.</p>
+    <p class="phero-lead">{ar(len(PAID))} كتابًا في القانون المصري، أعدّها المكتب لتكون مرجعًا يُفتح أثناء العمل: نصوص القوانين الرسمية كاملة مادة بمادة، ومجلدات شرح عملية تربط نص المادة بالتطبيق، وكل كتاب ملف PDF يفتح على الموبايل والكمبيوتر.</p>
     <div class="phero-act">
       <a class="btn btn-gold" href="#books">تصفّح الكتب</a>
       <a class="btn btn-line" href="#free">حمّل فهرس المكتبة مجانًا</a>
     </div>
-    <p class="phero-note">١٨ كتابًا · {ar(TOTAL_PAGES)} صفحة · معاينة مجانية لكل كتاب</p>
+    <p class="phero-note">{ar(len(PAID))} كتابًا · {ar(TOTAL_PAGES)} صفحة · معاينة مجانية لكل كتاب</p>
   </div>
 </section>
 
 <div class="lib-stats">
-  <div class="lib-stat"><b>١٨</b><span>كتابًا في القانون المصري</span></div>
+  <div class="lib-stat"><b>{ar(len(PAID))}</b><span>كتابًا في القانون المصري</span></div>
   <div class="lib-stat"><b>٨</b><span>مجموعات موضوعية</span></div>
   <div class="lib-stat"><b>{ar(TOTAL_PAGES)}</b><span>صفحة منسّقة ومراجَعة</span></div>
   <div class="lib-stat"><b>٨</b><span>صفحات معاينة مجانية لكل كتاب</span></div>
@@ -325,6 +340,7 @@ def build_book(b):
       <p class="eyebrow">{html.escape(c['name'])}</p>
       <h1>{html.escape(b['title'])}</h1>
       <p class="book-sub">{html.escape(b['subtitle'])}</p>
+      {notice_box(b)}
       <dl class="book-specs">
         <div><dt>عدد الصفحات</dt><dd>{ar(b['pages'])} صفحة</dd></div>
         <div><dt>السلسلة</dt><dd>{series}</dd></div>

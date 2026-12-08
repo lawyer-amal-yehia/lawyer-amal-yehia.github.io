@@ -133,3 +133,7 @@
   .lib-grid.single .book-cover{width:150px}
   .lib-grid.single .book-body{padding:14px}
 }
+
+.book-notice{margin:14px 0 18px;padding:13px 16px;border:1px solid rgba(201,164,76,.55);border-right:3px solid var(--gold);background:rgba(201,164,76,.12);color:#efe9dd;font-size:13.5px;line-height:1.85;border-radius:2px}
+.book-notice b{color:var(--gold-lt)}
+.book-notice-sm{margin:0;font:700 10.5px/1.6 var(--sans);color:#8a6a1e;background:rgba(201,164,76,.14);border:1px solid rgba(201,164,76,.4);border-radius:2px;padding:6px 8px}

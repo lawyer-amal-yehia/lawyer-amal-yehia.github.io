@@ -32,11 +32,21 @@ print('unchanged', len(skipped), skipped)
 sm = SITE / 'sitemap.xml'
 s = sm.read_text('utf-8')
 urls = ['ebooks.html'] + [f"ebook-{b['slug']}.html" for b in D['books']]
-add = ''.join(f'  <url><loc>https://lawyer-amal-yehia.github.io/{u}</loc><lastmod>2026-12-08</lastmod></url>\n' for u in urls)
-if 'ebooks.html</loc>' not in s:
-    s = s.replace('</urlset>', add + '</urlset>')
-    sm.write_text(s, 'utf-8')
-print('sitemap urls', s.count('<url>'))
+import re as _re
+locs = _re.findall(r'<loc>([^<]+)</loc>', s)
+order, seen = [], set()
+for u in locs:
+    if u not in seen:
+        seen.add(u); order.append(u)
+for u in urls:
+    full = 'https://lawyer-amal-yehia.github.io/' + u
+    if full not in seen:
+        seen.add(full); order.append(full)
+head = s.split('<urlset', 1)[0]
+open_tag = '<urlset' + s.split('<urlset', 1)[1].split('>', 1)[0] + '>'
+body = ''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-08</lastmod></url>\n' for u in order)
+sm.write_text(head + open_tag + '\n' + body + '</urlset>\n', 'utf-8')
+print('sitemap urls', len(order))
 
 sw = SITE / 'sw.js'
 s = sw.read_text('utf-8')
