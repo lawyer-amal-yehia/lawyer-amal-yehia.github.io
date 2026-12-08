@@ -21,6 +21,8 @@ FOOTER = src[src.index('<footer'):]
 
 
 def patch_shell(s):
+    if '<a href="ebooks.html">' in s:
+        return s
     s = s.replace('<a href="library.html">المكتبة</a>',
                   '<a href="library.html">المكتبة</a><a href="ebooks.html">المكتبة الإلكترونية</a>')
     s = s.replace('<li><a href="library.html">المكتبة القانونية والمقالات</a></li>',
