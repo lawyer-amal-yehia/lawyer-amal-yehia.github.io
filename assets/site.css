@@ -465,6 +465,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .sect-card{display:flex;flex-direction:column;gap:10px;height:100%;padding:22px;background:var(--white);border:1px solid rgba(10,10,11,.08);border-radius:14px;text-decoration:none;transition:border-color .18s,transform .18s}
 .sect-card:hover,.sect-card:focus-visible{border-color:var(--gold-line);transform:translateY(-2px)}
 .sect-card h2{font-size:19px}
+.sect-card p{margin:0;color:var(--t-mut);font-size:14px;line-height:1.8}
 .sect-more{color:var(--gold-dp);font-size:14px;font-weight:600;display:inline-flex;gap:6px;align-items:center;margin-top:auto}
 
 /* المكتبة */
