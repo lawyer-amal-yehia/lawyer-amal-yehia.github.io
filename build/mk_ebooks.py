@@ -11,6 +11,7 @@ CATS['guide'] = {'id': 'guide', 'name': 'دليل السلسلة', 'blurb': 'د�
 BOOKS = D['books']
 BY_SLUG = {b['slug']: b for b in BOOKS}
 PAID = [b for b in BOOKS if b['price']]
+PAID_TOTAL = sum(b['price'] for b in PAID)
 TOTAL_PAGES = sum(b['pages'] for b in PAID)
 SERIES = {'codes': 'أكواد القوانين المصرية', 'library': 'المكتبة القانونية المصرية'}
 UPDATED = D['updated']
@@ -76,7 +77,7 @@ def head(title, desc, url, image='assets/img/og-card.jpg', extra_ld=None):
 <meta name="apple-mobile-web-app-title" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261208e">
-<link rel="stylesheet" href="assets/ebooks.css?v=20261208c">
+<link rel="stylesheet" href="assets/ebooks.css?v=20261208d">
 {ld}</head>
 <body>
 """
@@ -119,7 +120,7 @@ def notice_card(b):
 
 def card(b):
     c = CATS[b['cat']]
-    price = 'مجانًا' if not b['price'] else 'السعر يُعلن قريبًا'
+    price = 'مجانًا' if not b['price'] else f"{ar(b['price'])} ج.م"
     preview_btn = f'<a class="btn btn-line btn-sm" href="{preview(b)}" target="_blank" rel="noopener">معاينة</a>'
     if b['price']:
         buy_btn = '<button class="btn btn-gold btn-sm" type="button" disabled aria-disabled="true">شراء الكتاب</button>'
@@ -135,7 +136,7 @@ def card(b):
     <div class="book-foot">
       <p class="book-meta"><span class="pgs">{ar(b['pages'])} صفحة</span><span>PDF</span></p>
       <div class="book-act">{preview_btn}{buy_btn}</div>
-      <p class="book-price">{price}</p>
+      <p class="book-price">{price}{' · الشراء قريبًا' if b['price'] else ''}</p>
     </div>
   </div>
 </article>"""
@@ -194,7 +195,8 @@ def build_landing():
     <div class="sec-head">
       <p class="eyebrow">الكتب</p>
       <h2>المكتبة كاملة، مرتبة بالمجموعات</h2>
-      <p class="sec-lead">كل كتاب له صفحة مستقلة فيها غلافه، ووصف محتواه، والموضوعات التي يتناولها، وعدد صفحاته، ومعاينة مجانية لأول ثماني صفحات. الأسعار تُعلن قريبًا.</p>
+      <p class="sec-lead">كل كتاب له صفحة مستقلة فيها غلافه، ووصف محتواه، والموضوعات التي يتناولها، وعدد صفحاته، وسعره، ومعاينة مجانية لأول ثماني صفحات.</p>
+      <p class="lib-paynote">الأسعار بالجنيه المصري، والدفع هيبقى متاح قريبًا. قيمة المكتبة كاملة ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
     </div>
     <div class="lib-chips">{''.join(chips)}</div>
     {''.join(cats_html)}
@@ -259,7 +261,7 @@ def build_landing():
     <div class="faq">
       <details class="faq-item"><summary>أقدر أشوف الكتاب قبل ما أشتريه؟</summary><div class="faq-a"><p>أيوه. كل كتاب له معاينة مجانية لأول ثماني صفحات، تفتحها من صفحة الكتاب أو من كارت الكتاب في المكتبة، وتشوف شكل الصفحات وطريقة التنسيق قبل أي دفع.</p></div></details>
       <details class="faq-item"><summary>إيه الفرق بين الكتب دي والنصوص المتاحة مجانًا على النت؟</summary><div class="faq-a"><p>النص نفسه نص قانون رسمي ومنشور. اللي بتدفع مقابله هو الإعداد: تجميع القوانين المرتبطة في كتاب واحد، وترتيب المواد بأرقامها، وفهرس يوصلك للمادة، ومراجعة الاكتمال والترقيم، وتنسيق يفتح على الموبايل ويُطبع. وفي مجلدات الشرح، الشرح نفسه من إعداد المكتب.</p></div></details>
-      <details class="faq-item"><summary>الأسعار إمتى هتظهر؟</summary><div class="faq-a"><p>قائمة الأسعار تحت الاعتماد حاليًا. لحد ما تُعلن، صفحة كل كتاب بتقول «السعر يُعلن قريبًا»، وزر الشراء معطّل. تقدر تسأل عن الكتاب على واتساب المكتب في أي وقت.</p></div></details>
+      <details class="faq-item"><summary>السعر إيه وإزاي أشتري؟</summary><div class="faq-a"><p>سعر كل كتاب مكتوب في صفحته وفي كارت الكتاب، كله بالجنيه المصري. الدفع مش متاح على الموقع لسه — جاري تجهيز وسيلة الدفع — فزر الشراء معطّل دلوقتي، وتقدر تسأل عن الكتاب على واتساب المكتب في أي وقت.</p></div></details>
       <details class="faq-item"><summary>الكتاب بيوصل إزاي؟</summary><div class="faq-a"><p>ملف PDF كامل على بريدك أو على واتساب المكتب بعد تأكيد الطلب. مفيش نسخة ورقية.</p></div></details>
       <details class="faq-item"><summary>الكتب دي تغني عن استشارة محامٍ؟</summary><div class="faq-a"><p>لأ. الكتب مراجع قانونية للنصوص والشرح، ومش بديل عن استشارة في واقعة بعينها. لو حالتك فيها نزاع أو مستندات ناقصة، <a class="link-gold" href="consultation.html">اطلب استشارة</a>.</p></div></details>
       <details class="faq-item"><summary>فيه تحديث للكتب عند تغيّر القانون؟</summary><div class="faq-a"><p>كل كتاب عليه تاريخ آخر تحديث في صفحته. الكتب تُحدَّث عند صدور تعديل يؤثر على نصوصها، والنسخة المحدَّثة توصل لمن اشترى الكتاب.</p></div></details>
@@ -317,10 +319,11 @@ def build_book(b):
         for x in related)
 
     if b['price']:
-        price_block = """<div class="buy-row"><span>السعر</span><span class="buy-price">يُعلن قريبًا</span></div>
-      <button class="btn btn-gold btn-block" type="button" disabled aria-disabled="true" title="الشراء هيتفعّل بعد اعتماد قائمة الأسعار">شراء الكتاب</button>"""
-        price_line = '<p class="book-priceline"><b>السعر يُعلن قريبًا</b> — الشراء والتحميل هيتفعّلوا بعد اعتماد قائمة الأسعار وربط بوابة الدفع. تقدر تسأل عن الكتاب على واتساب المكتب دلوقتي.</p>'
-        note = 'الدفع والتحميل هيتفعّلوا بعد ربط بوابة الدفع.'
+        price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">{ar(b['price'])} ج.م</span></div>
+      <button class="btn btn-gold btn-block" type="button" disabled aria-disabled="true" title="الشراء قريبًا — جاري تجهيز وسيلة الدفع">شراء الكتاب</button>
+      <p class="buy-soon">الشراء قريبًا — جاري تجهيز وسيلة الدفع</p>"""
+        price_line = f'<p class="book-priceline"><b>{ar(b["price"])} جنيهًا مصريًا</b> — الشراء قريبًا، جاري تجهيز وسيلة الدفع. تقدر تسأل عن الكتاب على واتساب المكتب دلوقتي.</p>'
+        note = 'الأسعار بالجنيه المصري. الدفع هيتاح بعد تجهيز وسيلة الدفع.'
         cta_buy = '<button class="btn btn-line" type="button" disabled aria-disabled="true">شراء الكتاب</button>'
     else:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">مجانًا</span></div>
@@ -368,7 +371,7 @@ def build_book(b):
       <h2 class="topics-h">المعاينة</h2>
       <p>تقدر تفتح أول ثماني صفحات من الكتاب من غير تحميل النسخة الكاملة، وتشوف شكل الصفحات وطريقة عرض المواد والفهرس. <a class="link-gold" href="{preview(b)}" target="_blank" rel="noopener">افتح المعاينة</a></p>
     </div>
-    <aside class="buybox" id="buy" data-sku="ebook-{b['slug']}" data-title="{html.escape(b['title'])}" data-pages="{b['pages']}" data-price-egp="">
+    <aside class="buybox" id="buy" data-sku="ebook-{b['slug']}" data-title="{html.escape(b['title'])}" data-pages="{b['pages']}" data-price-egp="{b['price'] or ''}">
       <h3>طلب الكتاب</h3>
       {price_block}
       <a class="btn btn-line btn-block" href="{wa}" target="_blank" rel="noopener">اسأل عن الكتاب على واتساب</a>
@@ -410,7 +413,8 @@ def build_book(b):
                    "name": "مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية", "url": BASE},
         "publisher": {"@id": BASE + "#legalservice"},
         "offers": {"@type": "Offer", "availability": "https://schema.org/PreOrder",
-                   "priceCurrency": "EGP", "url": BASE + pageurl(b)}
+                   "priceCurrency": "EGP", "url": BASE + pageurl(b),
+                   **({"price": b['price']} if b['price'] else {})}
     }]
     title = f"{b['short']} — {ar(b['pages'])} صفحة | المكتبة القانونية الإلكترونية"
     desc = (b['subtitle'] + ' — ' + b['desc'])[:180]
