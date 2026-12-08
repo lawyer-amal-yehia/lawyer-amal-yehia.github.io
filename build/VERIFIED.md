@@ -12,3 +12,7 @@ Not cited on purpose: م 58/3 (held unconstitutional in part, case 92/21 ق دس
 25/1929 م 15: fahmqanon text incomplete; full text confirmed in alhasswalawfirm.com/law-library/law-25-1929 (مادة ١٥).
 10/2004 م 6، 9 hold; 1/2000 م 10 did NOT say what paternity cited (it does not mention النسب): reworded to the real text plus م 3 من 10/2004.
 Orders for travel ban/guardianship/expert/inspection and signature-validity cite no other articles.
+
+## 2026-12-08 arbitration 27/1994 batch 2 (read in full text)
+م 18، 19، 46، 47، 48، 49، 50، 51 plus م 52-54 (read 12-07).
+م 19: current text read; fahmqanon says it refers to م (98), not used; template says "المحكمة المختصة".
