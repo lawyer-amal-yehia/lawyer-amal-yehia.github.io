@@ -9,7 +9,7 @@
   --ink-3:#1b1b1e;
   --gold:#c9a44c;
   --gold-lt:#e8d39a;
-  --gold-dp:#a8832f;
+  --gold-dp:#816320;
   --gold-line:rgba(201,164,76,.28);
   --beige:#f1e7d4;
   --beige-2:#e7d9bf;
@@ -46,7 +46,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- عناصر مشتركة ---------- */
 .eyebrow{
   font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
-  color:var(--gold);margin:0 0 18px;display:inline-flex;align-items:center;gap:12px;
+  color:var(--gold-dp);margin:0 0 18px;display:inline-flex;align-items:center;gap:12px;
 }
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.8}
 .sec{padding:92px 0;background:var(--paper);--card-bg:#fff;--card-bd:rgba(33,29,24,.1);--card-ink:var(--t-ink);--card-mut:var(--t-mut)}
@@ -221,7 +221,7 @@ ul{margin:0;padding:0;list-style:none}
 .agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .acard{display:flex;flex-direction:column;gap:8px;padding:28px 26px;background:#fff;border:1px solid rgba(33,29,24,.1);text-decoration:none;color:var(--t-ink);transition:transform .2s,border-color .2s,box-shadow .2s}
 .acard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
-.acard-meta{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--gold)}
+.acard-meta{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--gold-dp)}
 .acard h3{font-size:20px;line-height:1.45}
 .acard p{font-size:14px;color:var(--t-mut);margin:0}
 .acard-more{margin-top:auto;padding-top:14px;font:600 13px/1 var(--sans);color:var(--gold-dp);display:inline-flex;align-items:center;gap:8px}
