@@ -76,7 +76,7 @@ def head(title, desc, url, image='assets/img/og-card.jpg', extra_ld=None):
 <meta name="apple-mobile-web-app-title" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261208e">
-<link rel="stylesheet" href="assets/ebooks.css?v=20261208a">
+<link rel="stylesheet" href="assets/ebooks.css?v=20261208b">
 {ld}</head>
 <body>
 """
@@ -107,6 +107,10 @@ def card(b):
     c = CATS[b['cat']]
     price = 'مجانًا' if not b['price'] else 'السعر يُعلن قريبًا'
     preview_btn = f'<a class="btn btn-line btn-sm" href="{preview(b)}" target="_blank" rel="noopener">معاينة</a>'
+    if b['price']:
+        buy_btn = '<button class="btn btn-gold btn-sm" type="button" disabled aria-disabled="true">شراء الكتاب</button>'
+    else:
+        buy_btn = f'<a class="btn btn-gold btn-sm" href="{preview(b)}" download>تحميل مجانًا</a>'
     return f"""<article class="book">
   <a class="book-cover" href="{pageurl(b)}" aria-label="{html.escape(b['title'])}"><img src="{cover(b)}" alt="غلاف كتاب {html.escape(b['title'])}" loading="lazy" width="520" height="735"></a>
   <div class="book-body">
@@ -115,7 +119,7 @@ def card(b):
     <p class="book-sub">{html.escape(b['subtitle'])}</p>
     <div class="book-foot">
       <p class="book-meta"><span class="pgs">{ar(b['pages'])} صفحة</span><span>PDF</span></p>
-      <div class="book-act">{preview_btn}<a class="btn btn-gold btn-sm" href="{pageurl(b)}">التفاصيل</a></div>
+      <div class="book-act">{preview_btn}{buy_btn}</div>
       <p class="book-price">{price}</p>
     </div>
   </div>

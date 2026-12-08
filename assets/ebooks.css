@@ -47,6 +47,7 @@
 .book-meta .pgs{color:#3a2f1d}
 .book-act{display:flex;gap:8px}
 .book-act .btn{flex:1;min-height:42px;padding:0 12px;font-size:13px}
+.book-act .btn[disabled]{opacity:.5;cursor:not-allowed;filter:saturate(.35);box-shadow:none;transform:none}
 .book-price{font:700 12.5px/1.3 var(--sans);color:var(--gold-dp);text-align:center;margin:0}
 
 /* ---------- صفحة الكتاب ---------- */
