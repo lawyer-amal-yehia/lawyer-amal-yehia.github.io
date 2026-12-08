@@ -44,7 +44,7 @@ export function currentSession() {
 
 export function signOut() {
   localStorage.removeItem(SESSION_KEY);
-  location.href = 'index.html';
+  location.href = '/';
 }
 
 async function authPost(path, body) {
