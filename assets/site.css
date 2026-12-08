@@ -49,6 +49,7 @@ ul{margin:0;padding:0;list-style:none}
   color:var(--gold-dp);margin:0 0 18px;display:inline-flex;align-items:center;gap:12px;
 }
 .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.8}
+.phero .eyebrow,.hero .eyebrow,.sec-dark .eyebrow,.sec-minute .eyebrow{color:var(--gold)}
 .sec{padding:92px 0;background:var(--paper);--card-bg:#fff;--card-bd:rgba(33,29,24,.1);--card-ink:var(--t-ink);--card-mut:var(--t-mut)}
 .sec-dark{background:var(--ink);color:var(--t-inv);--card-bg:var(--ink-2);--card-bd:rgba(201,164,76,.22);--card-ink:var(--t-inv);--card-mut:var(--t-inv-mut)}
 .sec-draft{background:var(--beige);--card-bg:#fff;--card-bd:rgba(33,29,24,.12);--card-ink:var(--t-ink);--card-mut:var(--t-mut)}
@@ -157,10 +158,10 @@ ul{margin:0;padding:0;list-style:none}
 .scard::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:0;height:2px;background:var(--gold);transition:width .3s ease}
 .scard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow)}
 .scard:hover::before{width:100%}
-.scard-n{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.scard-n{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--gold-dp)}
 .scard h3{font-size:20px;line-height:1.4;margin:4px 0 0}
 .scard p{font-size:14px;line-height:1.75;color:var(--card-mut);margin:0}
-.scard-more{margin-top:auto;padding-top:14px;font:600 13px/1 var(--sans);color:var(--gold);display:inline-flex;align-items:center;gap:8px}
+.scard-more{margin-top:auto;padding-top:14px;font:600 13px/1 var(--sans);color:var(--gold-dp);display:inline-flex;align-items:center;gap:8px}
 .sgrid-page{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 
 /* ---------- الشعار الإنساني ---------- */
@@ -182,7 +183,7 @@ ul{margin:0;padding:0;list-style:none}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .dgrid-4{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .dcard{padding:26px 24px;background:var(--card-bg);border:1px solid var(--card-bd);border-radius:3px}
-.dcard-n{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.dcard-n{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--gold-dp)}
 .dcard h3{font-size:19px;margin:10px 0 8px}
 .dcard p{font-size:14px;color:var(--card-mut);margin:0;line-height:1.75}
 
@@ -227,7 +228,7 @@ ul{margin:0;padding:0;list-style:none}
 .acard-more{margin-top:auto;padding-top:14px;font:600 13px/1 var(--sans);color:var(--gold-dp);display:inline-flex;align-items:center;gap:8px}
 .post{padding:34px 0;border-bottom:1px solid rgba(33,29,24,.12)}
 .post:last-of-type{border-bottom:0}
-.post-meta{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+.post-meta{font:600 12px/1 var(--sans);letter-spacing:.16em;color:var(--gold-dp);margin-bottom:10px}
 .post h2{font-size:clamp(23px,2.6vw,30px);margin-bottom:12px}
 .post-lead{font-size:17px;line-height:1.9;color:#4a433a;font-weight:500}
 .post p{color:#4f483e}
