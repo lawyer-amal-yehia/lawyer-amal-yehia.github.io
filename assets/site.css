@@ -436,7 +436,9 @@ ul{margin:0;padding:0;list-style:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* شريط التثبيت */
-.install-bar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#0a0a0b,#1b1b1e);color:var(--t-inv);border-bottom:1px solid var(--gold-line)}
+.install-bar{position:fixed;inset-inline:0;inset-block-end:0;z-index:75;background:linear-gradient(90deg,#0a0a0b,#1b1b1e);color:var(--t-inv);border-top:1px solid var(--gold-line);box-shadow:0 -10px 28px rgba(10,10,11,.22);padding-block-end:env(safe-area-inset-bottom)}
+body:has(#install-bar:not([hidden])){padding-block-end:140px}
+body:has(#install-bar:not([hidden])) .wa-fab{inset-block-end:170px}
 .install-in{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
 .install-in p{margin:0;font-size:14px}
 .install-in strong{color:var(--gold-lt)}
