@@ -16,3 +16,6 @@ Orders for travel ban/guardianship/expert/inspection and signature-validity cite
 ## 2026-12-08 arbitration 27/1994 batch 2 (read in full text)
 م 18، 19، 46، 47، 48، 49، 50، 51 plus م 52-54 (read 12-07).
 م 19: current text read; fahmqanon says it refers to م (98), not used; template says "المحكمة المختصة".
+
+## 2026-12-09 labor law 14/2025 (read in full text)
+م 164 (بدل مهلة الإخطار), م 165 (تعويض الإنهاء غير المشروع). م 131، 133، 162 read, not cited. No general end-of-service gratuity article found.
