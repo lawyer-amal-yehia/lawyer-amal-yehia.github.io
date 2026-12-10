@@ -19,3 +19,9 @@ Orders for travel ban/guardianship/expert/inspection and signature-validity cite
 
 ## 2026-12-09 labor law 14/2025 (read in full text)
 م 164 (بدل مهلة الإخطار), م 165 (تعويض الإنهاء غير المشروع). م 131، 133، 162 read, not cited. No general end-of-service gratuity article found.
+
+## 2026-12-10 labor law 14/2025 batch 3 (read in full text)
+م 1/4 (تعريف الأجر)، م 89 (عقد مكتوب وإثبات العلاقة)، م 105 (سجلات الأجر)، م 117 (8 ساعات / 48 أسبوعاً)،
+م 118 (فترات الراحة)، م 119 (10 ساعات تواجد)، م 120 (راحة أسبوعية مدفوعة)، م 121 (العمل الإضافي 35% نهاراً و70% ليلاً + يوم الراحة).
+Read but not cited: م 90 (اختبار)، م 91 (تكليف بعمل غير متفق عليه)، م 92 (ملف العامل)، م 130 (حج)، م 131 (مرضية)، م 132، م 133، م 134.
+Not used: قانون إيجار الأماكن 164/2025 — fahmqanon marks it as a single undocumented source still being checked against the Official Gazette (10 articles), so no template cites it.
