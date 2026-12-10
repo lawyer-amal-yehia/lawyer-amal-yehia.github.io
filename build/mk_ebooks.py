@@ -8,7 +8,8 @@ D = json.loads((SITE / 'build/ebooks.json').read_text('utf-8'))
 BASE = 'https://lawyer-amal-yehia.github.io/'
 CATS = {c['id']: c for c in D['categories']}
 CATS['guide'] = {'id': 'guide', 'name': 'دليل السلسلة', 'blurb': 'دليل تعريفي بكتب المكتبة.'}
-BOOKS = D['books']
+BOOKS = [b for b in D['books'] if not b.get('hidden')]
+HIDDEN = [b for b in D['books'] if b.get('hidden')]
 BY_SLUG = {b['slug']: b for b in BOOKS}
 PAID = [b for b in BOOKS if b['price']]
 PAID_TOTAL = sum(b['price'] for b in PAID)
@@ -425,5 +426,10 @@ def build_book(b):
 
 if __name__ == '__main__':
     print(build_landing())
+    for b in HIDDEN:
+        f = SITE / pageurl(b)
+        if f.exists():
+            f.unlink()
+            print('removed page', f.name)
     for b in BOOKS:
         print(build_book(b))

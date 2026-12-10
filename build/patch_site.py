@@ -31,9 +31,10 @@ print('unchanged', len(skipped), skipped)
 
 sm = SITE / 'sitemap.xml'
 s = sm.read_text('utf-8')
-urls = ['ebooks.html'] + [f"ebook-{b['slug']}.html" for b in D['books']]
+urls = ['ebooks.html'] + [f"ebook-{b['slug']}.html" for b in D['books'] if not b.get('hidden')]
 import re as _re
 locs = _re.findall(r'<loc>([^<]+)</loc>', s)
+locs = [u for u in locs if not u.endswith('.html') or (SITE / u.rsplit('/', 1)[-1]).exists()]
 order, seen = [], set()
 for u in locs:
     if u not in seen:
