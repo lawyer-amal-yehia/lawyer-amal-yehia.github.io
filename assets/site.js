@@ -193,13 +193,21 @@ function initInstall(root = document) {
   const close = root.querySelector('#install-close');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (!bar || isStandalone) return;
-  if (sessionStorage.getItem('install-dismissed') === '1') return;
+  if (localStorage.getItem('install-dismissed') === '1') return;
 
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let deferred = null;
 
   const show = () => {
+    if (bar.hidden === false) return;
     bar.hidden = false;
+    // يظهر مرة واحدة لكل جهاز، ويختفي لوحده بعد عشر ثوانٍ.
+    try {
+      localStorage.setItem('install-dismissed', '1');
+    } catch (e) {}
+    setTimeout(() => {
+      bar.hidden = true;
+    }, 10000);
   };
 
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -216,7 +224,7 @@ function initInstall(root = document) {
   if (close)
     close.addEventListener('click', () => {
       bar.hidden = true;
-      sessionStorage.setItem('install-dismissed', '1');
+      localStorage.setItem('install-dismissed', '1');
     });
 
   if (go)
