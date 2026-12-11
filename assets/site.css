@@ -691,3 +691,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   .nav a{font-size:12.6px}
   .hdr-act .btn{font-size:13px;padding:0 15px}
 }
+
+.book-line{margin:18px 0 0;font-size:15px;line-height:2.1;color:#efe9dd}
+.book-line a{color:#e9d199;font-weight:700;text-decoration:none}
+.book-line .wa-mini{display:inline-block;margin-inline-start:4px;padding:1px 9px;border:1px solid rgba(201,164,76,.6);border-radius:999px;font-size:11.5px;font-weight:600;color:#e9d199}
+@media (max-width:640px){.book-line{font-size:14px;line-height:2.2}}
