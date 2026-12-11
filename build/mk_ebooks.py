@@ -252,12 +252,12 @@ def build_landing():
     <div class="sec-head">
       <p class="eyebrow">الشراء</p>
       <h2>الشراء والتحميل</h2>
-      <p class="sec-lead">الأسعار تُعلن قريبًا. بعد اعتمادها يُفعَّل الشراء على الموقع، والكتاب يوصلك ملف PDF كامل على بريدك أو على واتساب المكتب فور تأكيد الدفع.</p>
+      <p class="sec-lead">الأسعار معلنة بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. الكتاب يوصلك ملف PDF كامل على واتساب خلال ٥ إلى ١٠ دقائق من تأكيد التحويل.</p>
     </div>
     <div class="steps">
       <div class="step"><span class="step-n">١</span><h3>اختَر الكتاب</h3><p>شوف المعاينة المجانية والموضوعات، واتأكد إن الكتاب هو اللي تحتاجه.</p></div>
-      <div class="step"><span class="step-n">٢</span><h3>ادفع بأمان</h3><p>الدفع هيكون على الموقع ببطاقة أو محفظة إلكترونية بعد ربط بوابة الدفع، أو على واتساب المكتب في المرحلة الحالية.</p></div>
-      <div class="step"><span class="step-n">٣</span><h3>استلم الكتاب</h3><p>ملف PDF كامل على بريدك أو على واتساب، تفتحه على الموبايل أو تطبعه.</p></div>
+      <div class="step"><span class="step-n">٢</span><h3>اطلب على واتساب</h3><p>زرار «اطلب على واتساب» بيفتح رسالة جاهزة فيها اسم الكتاب وسعره. كمّل اسمك ومحافظتك، والمكتب يبعتلك بيانات الدفع على نفس المحادثة.</p></div>
+      <div class="step"><span class="step-n">٣</span><h3>استلم الكتاب</h3><p>ملف PDF كامل على واتساب خلال ٥ إلى ١٠ دقائق من تأكيد التحويل، تفتحه على الموبايل أو تطبعه.</p></div>
     </div>
   </div>
 </section>
@@ -423,8 +423,13 @@ def build_book(b):
                    "priceCurrency": "EGP", "url": BASE + pageurl(b),
                    **({"price": b['price']} if b['price'] else {})}
     }]
-    title = f"{b['short']} — {ar(b['pages'])} صفحة | المكتبة القانونية الإلكترونية"
-    desc = (b['subtitle'] + ' — ' + b['desc'])[:180]
+    title = f"{b['short']} — {ar(b['pages'])} صفحة | المكتبة القانونية"
+    raw = b['subtitle'] + ' — ' + b['desc']
+    if len(raw) > 155:
+        cut = raw[:155]
+        cut = cut[:cut.rfind(' ')] if ' ' in cut else cut
+        raw = cut.rstrip('،,. —') + '…'
+    desc = raw
     out = page(title, desc, BASE + pageurl(b), main, image=cover(b), ld=ld)
     (SITE / pageurl(b)).write_text(out, 'utf-8')
     return pageurl(b)
