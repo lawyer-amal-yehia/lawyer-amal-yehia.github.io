@@ -25,3 +25,8 @@ Orders for travel ban/guardianship/expert/inspection and signature-validity cite
 م 118 (فترات الراحة)، م 119 (10 ساعات تواجد)، م 120 (راحة أسبوعية مدفوعة)، م 121 (العمل الإضافي 35% نهاراً و70% ليلاً + يوم الراحة).
 Read but not cited: م 90 (اختبار)، م 91 (تكليف بعمل غير متفق عليه)، م 92 (ملف العامل)، م 130 (حج)، م 131 (مرضية)، م 132، م 133، م 134.
 Not used: قانون إيجار الأماكن 164/2025 — fahmqanon marks it as a single undocumented source still being checked against the Official Gazette (10 articles), so no template cites it.
+
+## 2026-12-11 civil code 131/1948 batch 1 (read in full text)
+م 179 (الإثراء بلا سبب)، م 180 (تقادم دعوى الإثراء)، م 181 (الدفع غير المستحق)، م 237 (عدم نفاذ تصرف المدين)، م 238 (شروط عدم النفاذ: الغش والعلم والإعسار).
+Read but not cited: م 163 (كل خطأ سبب ضرراً يلزم من ارتكبه بالتعويض).
+Avoided this run, texts not clean on the source: عقوبات م 244 (تعديل 29/1982 لم يُطبَّق + أحكام عدم دستورية 1989)، م 302 و303 و306 (نص مشتق لم يراجعه محام + أحكام دستورية 2025-2026)، م 336 (تعديل لم يُطبَّق). No criminal template cites them.
