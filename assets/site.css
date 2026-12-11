@@ -367,6 +367,7 @@ ul{margin:0;padding:0;list-style:none}
   background:linear-gradient(180deg,#e0c184,#c39a45);color:#161208;display:grid;place-items:center;z-index:70;
   box-shadow:0 16px 34px -14px rgba(0,0,0,.6);text-decoration:none}
 .wa-fab svg{width:26px;height:26px}
+body.no-fab .wa-fab{display:none}
 .wa-fab:hover{transform:scale(1.05)}
 
 /* ---------- متجاوب ---------- */
