@@ -143,7 +143,7 @@ def card(b):
     <div class="book-foot">
       <p class="book-meta"><span class="pgs">{ar(b['pages'])} صفحة</span><span>PDF</span></p>
       <div class="book-act">{preview_btn}{buy_btn}</div>
-      <p class="book-price">{price}{' · الشراء قريبًا' if b['price'] else ''}</p>
+      <p class="book-price">{price}</p>
     </div>
   </div>
 </article>"""
