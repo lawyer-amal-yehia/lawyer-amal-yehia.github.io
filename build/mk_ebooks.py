@@ -105,6 +105,12 @@ def pageurl(b):
 
 
 # ---------------------------------------------------------------- card
+def wa_buy(b):
+    msg = (f"السلام عليكم، عايزة أطلب «{b['title']}» من المكتبة القانونية الإلكترونية — "
+           f"{ar(b['price'])} جنيه. اسمي: … ومحافظتي: …")
+    return 'https://wa.me/201015748999?text=' + quote(msg)
+
+
 def notice_box(b):
     n = b.get('notice')
     if not n:
@@ -124,7 +130,7 @@ def card(b):
     price = 'مجانًا' if not b['price'] else f"{ar(b['price'])} ج.م"
     preview_btn = f'<a class="btn btn-line btn-sm" href="{preview(b)}" target="_blank" rel="noopener">معاينة</a>'
     if b['price']:
-        buy_btn = '<button class="btn btn-gold btn-sm" type="button" disabled aria-disabled="true">شراء الكتاب</button>'
+        buy_btn = f'<a class="btn btn-gold btn-sm" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>'
     else:
         buy_btn = f'<a class="btn btn-gold btn-sm" href="{preview(b)}" download>تحميل مجانًا</a>'
     return f"""<article class="book">
@@ -197,7 +203,7 @@ def build_landing():
       <p class="eyebrow">الكتب</p>
       <h2>المكتبة كاملة، مرتبة بالمجموعات</h2>
       <p class="sec-lead">كل كتاب له صفحة مستقلة فيها غلافه، ووصف محتواه، والموضوعات التي يتناولها، وعدد صفحاته، وسعره، ومعاينة مجانية لأول ثماني صفحات.</p>
-      <p class="lib-paynote">الأسعار بالجنيه المصري، والدفع هيبقى متاح قريبًا. قيمة المكتبة كاملة ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
+      <p class="lib-paynote">الأسعار بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. قيمة المكتبة كاملة ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
     </div>
     <div class="lib-chips">{''.join(chips)}</div>
     {''.join(cats_html)}
@@ -262,7 +268,7 @@ def build_landing():
     <div class="faq">
       <details class="faq-item"><summary>أقدر أشوف الكتاب قبل ما أشتريه؟</summary><div class="faq-a"><p>أيوه. كل كتاب له معاينة مجانية لأول ثماني صفحات، تفتحها من صفحة الكتاب أو من كارت الكتاب في المكتبة، وتشوف شكل الصفحات وطريقة التنسيق قبل أي دفع.</p></div></details>
       <details class="faq-item"><summary>إيه الفرق بين الكتب دي والنصوص المتاحة مجانًا على النت؟</summary><div class="faq-a"><p>النص نفسه نص قانون رسمي ومنشور. اللي بتدفع مقابله هو الإعداد: تجميع القوانين المرتبطة في كتاب واحد، وترتيب المواد بأرقامها، وفهرس يوصلك للمادة، ومراجعة الاكتمال والترقيم، وتنسيق يفتح على الموبايل ويُطبع. وفي مجلدات الشرح، الشرح نفسه من إعداد المكتب.</p></div></details>
-      <details class="faq-item"><summary>السعر إيه وإزاي أشتري؟</summary><div class="faq-a"><p>سعر كل كتاب مكتوب في صفحته وفي كارت الكتاب، كله بالجنيه المصري. الدفع مش متاح على الموقع لسه — جاري تجهيز وسيلة الدفع — فزر الشراء معطّل دلوقتي، وتقدر تسأل عن الكتاب على واتساب المكتب في أي وقت.</p></div></details>
+      <details class="faq-item"><summary>السعر إيه وإزاي أشتري؟</summary><div class="faq-a"><p>سعر كل كتاب مكتوب في صفحته وفي كارت الكتاب، كله بالجنيه المصري. الطلب والدفع عبر واتساب المكتب: زرار «اطلب على واتساب» بيفتح رسالة جاهزة فيها اسم الكتاب وسعره، وتكمّلي اسمك ومحافظتك. مفيش دفع على الموقع.</p></div></details>
       <details class="faq-item"><summary>الكتاب بيوصل إزاي؟</summary><div class="faq-a"><p>ملف PDF كامل على بريدك أو على واتساب المكتب بعد تأكيد الطلب. مفيش نسخة ورقية.</p></div></details>
       <details class="faq-item"><summary>الكتب دي تغني عن استشارة محامٍ؟</summary><div class="faq-a"><p>لأ. الكتب مراجع قانونية للنصوص والشرح، ومش بديل عن استشارة في واقعة بعينها. لو حالتك فيها نزاع أو مستندات ناقصة، <a class="link-gold" href="consultation.html">اطلب استشارة</a>.</p></div></details>
       <details class="faq-item"><summary>فيه تحديث للكتب عند تغيّر القانون؟</summary><div class="faq-a"><p>كل كتاب عليه تاريخ آخر تحديث في صفحته. الكتب تُحدَّث عند صدور تعديل يؤثر على نصوصها، والنسخة المحدَّثة توصل لمن اشترى الكتاب.</p></div></details>
@@ -321,11 +327,11 @@ def build_book(b):
 
     if b['price']:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">{ar(b['price'])} ج.م</span></div>
-      <button class="btn btn-gold btn-block" type="button" disabled aria-disabled="true" title="الشراء قريبًا — جاري تجهيز وسيلة الدفع">شراء الكتاب</button>
-      <p class="buy-soon">الشراء قريبًا — جاري تجهيز وسيلة الدفع</p>"""
-        price_line = f'<p class="book-priceline"><b>{ar(b["price"])} جنيهًا مصريًا</b> — الشراء قريبًا، جاري تجهيز وسيلة الدفع. تقدر تسأل عن الكتاب على واتساب المكتب دلوقتي.</p>'
-        note = 'الأسعار بالجنيه المصري. الدفع هيتاح بعد تجهيز وسيلة الدفع.'
-        cta_buy = '<button class="btn btn-line" type="button" disabled aria-disabled="true">شراء الكتاب</button>'
+      <a class="btn btn-gold btn-block" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>
+      <p class="buy-soon">الطلب والدفع عبر واتساب المكتب</p>"""
+        price_line = f'<p class="book-priceline"><b>{ar(b["price"])} جنيهًا مصريًا</b> — الطلب والدفع عبر واتساب المكتب <bdi dir="ltr">01015748999</bdi>، والملف يوصلك بعد تأكيد الطلب.</p>'
+        note = 'الأسعار بالجنيه المصري. الطلب والدفع عبر واتساب، والملف يوصلك بعد تأكيد الطلب.'
+        cta_buy = f'<a class="btn btn-line" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>'
     else:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">مجانًا</span></div>
       <a class="btn btn-gold btn-block" href="{preview(b)}" download>تحميل الفهرس (PDF)</a>"""
