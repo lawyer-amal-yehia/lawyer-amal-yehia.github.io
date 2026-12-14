@@ -13,7 +13,9 @@ HIDDEN = [b for b in D['books'] if b.get('hidden')]
 BY_SLUG = {b['slug']: b for b in BOOKS}
 PAID = [b for b in BOOKS if b['price']]
 PAID_TOTAL = sum(b['price'] for b in PAID)
-TOTAL_PAGES = sum(b['pages'] for b in PAID)
+CATALOG = [b for b in BOOKS if b['cat'] != 'guide']
+TOTAL_PAGES = sum(b['pages'] for b in CATALOG)
+CATS_USED = [c for c in D['categories'] if any(b['cat'] == c['id'] for b in BOOKS)]
 SERIES = {'codes': 'أكواد القوانين المصرية', 'library': 'المكتبة القانونية المصرية'}
 UPDATED = D['updated']
 
@@ -78,7 +80,7 @@ def head(title, desc, url, image='assets/img/og-card.jpg', extra_ld=None):
 <meta name="apple-mobile-web-app-title" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261208e">
-<link rel="stylesheet" href="assets/ebooks.css?v=20261208e">
+<link rel="stylesheet" href="assets/ebooks.css?v=20261214a">
 {ld}</head>
 <body>
 """
@@ -127,9 +129,17 @@ def notice_card(b):
 
 def card(b):
     c = CATS[b['cat']]
-    price = 'مجانًا' if not b['price'] else f"{ar(b['price'])} ج.م"
+    pending = b.get('pending')
+    if pending:
+        price = 'السعر يُعلن قريبًا'
+    elif not b['price']:
+        price = 'مجانًا'
+    else:
+        price = f"{ar(b['price'])} ج.م"
     preview_btn = f'<a class="btn btn-line btn-sm" href="{preview(b)}" target="_blank" rel="noopener">معاينة</a>'
-    if b['price']:
+    if pending:
+        buy_btn = '<span class="btn btn-gold btn-sm" disabled aria-disabled="true">اطلب على واتساب</span>'
+    elif b['price']:
         buy_btn = f'<a class="btn btn-gold btn-sm" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>'
     else:
         buy_btn = f'<a class="btn btn-gold btn-sm" href="{preview(b)}" download>تحميل مجانًا</a>'
@@ -143,7 +153,7 @@ def card(b):
     <div class="book-foot">
       <p class="book-meta"><span class="pgs">{ar(b['pages'])} صفحة</span><span>PDF</span></p>
       <div class="book-act">{preview_btn}{buy_btn}</div>
-      <p class="book-price">{price}</p>
+      <p class="book-price{' pending' if pending else ''}">{price}</p>
     </div>
   </div>
 </article>"""
@@ -181,18 +191,18 @@ def build_landing():
   <div class="wrap">
     <p class="eyebrow">منتجات المكتب</p>
     <h1>المكتبة القانونية الإلكترونية</h1>
-    <p class="phero-lead">{ar(len(PAID))} كتابًا في القانون المصري، أعدّها المكتب لتكون مرجعًا يُفتح أثناء العمل: نصوص القوانين الرسمية كاملة مادة بمادة، ومجلدات شرح عملية تربط نص المادة بالتطبيق، وكل كتاب ملف PDF يفتح على الموبايل والكمبيوتر.</p>
+    <p class="phero-lead">{ar(len(CATALOG))} كتابًا في القانون المصري، أعدّها المكتب لتكون مرجعًا يُفتح أثناء العمل: نصوص القوانين الرسمية كاملة مادة بمادة، ومجلدات شرح عملية تربط نص المادة بالتطبيق، وكل كتاب ملف PDF يفتح على الموبايل والكمبيوتر.</p>
     <div class="phero-act">
       <a class="btn btn-gold" href="#books">تصفّح الكتب</a>
       <a class="btn btn-line" href="#free">حمّل فهرس المكتبة مجانًا</a>
     </div>
-    <p class="phero-note">{ar(len(PAID))} كتابًا · {ar(TOTAL_PAGES)} صفحة · معاينة مجانية لكل كتاب</p>
+    <p class="phero-note">{ar(len(CATALOG))} كتابًا · {ar(TOTAL_PAGES)} صفحة · معاينة مجانية لكل كتاب</p>
   </div>
 </section>
 
 <div class="lib-stats">
-  <div class="lib-stat"><b>{ar(len(PAID))}</b><span>كتابًا في القانون المصري</span></div>
-  <div class="lib-stat"><b>٨</b><span>مجموعات موضوعية</span></div>
+  <div class="lib-stat"><b>{ar(len(CATALOG))}</b><span>كتابًا في القانون المصري</span></div>
+  <div class="lib-stat"><b>{ar(len(CATS_USED))}</b><span>مجموعات موضوعية</span></div>
   <div class="lib-stat"><b>{ar(TOTAL_PAGES)}</b><span>صفحة منسّقة ومراجَعة</span></div>
   <div class="lib-stat"><b>٨</b><span>صفحات معاينة مجانية لكل كتاب</span></div>
 </div>
@@ -203,7 +213,7 @@ def build_landing():
       <p class="eyebrow">الكتب</p>
       <h2>المكتبة كاملة، مرتبة بالمجموعات</h2>
       <p class="sec-lead">كل كتاب له صفحة مستقلة فيها غلافه، ووصف محتواه، والموضوعات التي يتناولها، وعدد صفحاته، وسعره، ومعاينة مجانية لأول ثماني صفحات.</p>
-      <p class="lib-paynote">الأسعار بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. قيمة المكتبة كاملة ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
+      <p class="lib-paynote">الأسعار بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. قيمة الكتب المعلنة أسعارها ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
     </div>
     <div class="lib-chips">{''.join(chips)}</div>
     {''.join(cats_html)}
@@ -302,7 +312,7 @@ def build_landing():
         }
     }]
     out = page("المكتبة القانونية الإلكترونية | مكتب الأستاذة أمل يحيى للمحاماة",
-               "١٨ كتابًا في القانون المصري: نصوص القوانين الرسمية كاملة مادة بمادة، وشروح عملية من إعداد المكتب. معاينة مجانية لكل كتاب، وملفات PDF تفتح على الموبايل.",
+               f"{ar(len(CATALOG))} كتابًا في القانون المصري: نصوص القوانين الرسمية كاملة مادة بمادة، وشروح ونماذج عملية من إعداد المكتب. معاينة مجانية لكل كتاب، وملفات PDF تفتح على الموبايل.",
                BASE + "ebooks.html", main, ld=ld)
     (SITE / 'ebooks.html').write_text(out, 'utf-8')
     return 'ebooks.html'
@@ -312,6 +322,10 @@ def build_landing():
 def build_book(b):
     c = CATS[b['cat']]
     series = SERIES[b['series']]
+    pending = b.get('pending')
+    upd = b.get('updated', UPDATED)
+    prep = b.get('prepared',
+                  'مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية — النصوص الرسمية للقوانين المصرية')
     topics = ''.join(f'<li>{html.escape(t)}</li>' for t in b['topics'])
     related = [x for x in BOOKS if x['cat'] == b['cat'] and x['slug'] != b['slug']][:4]
     if len(related) < 3:
@@ -325,7 +339,14 @@ def build_book(b):
         f'loading="lazy" width="62" height="88"><span><b>{html.escape(x["short"])}</b>{ar(x["pages"])} صفحة</span></a>'
         for x in related)
 
-    if b['price']:
+    if pending:
+        price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">يُعلن قريبًا</span></div>
+      <span class="btn btn-gold btn-block" disabled aria-disabled="true">اطلب على واتساب</span>
+      <p class="buy-soon">الطلب يتاح بعد إعلان السعر</p>"""
+        price_line = '<p class="book-priceline"><b>السعر يُعلن قريبًا</b> — الكتاب متاح للمعاينة الآن، والطلب على واتساب المكتب يتاح بعد إعلان السعر.'
+        note = 'الطلب والدفع عبر واتساب المكتب بعد إعلان السعر.'
+        cta_buy = '<span class="btn btn-line" disabled aria-disabled="true">اطلب على واتساب</span>'
+    elif b['price']:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">{ar(b['price'])} ج.م</span></div>
       <a class="btn btn-gold btn-block" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>
       <p class="buy-soon">الطلب والدفع عبر واتساب المكتب</p>"""
@@ -354,8 +375,8 @@ def build_book(b):
       <dl class="book-specs">
         <div><dt>عدد الصفحات</dt><dd>{ar(b['pages'])} صفحة</dd></div>
         <div><dt>السلسلة</dt><dd>{series}</dd></div>
-        <div><dt>الجهة المُعدة</dt><dd>مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية — النصوص الرسمية للقوانين المصرية</dd></div>
-        <div><dt>تاريخ آخر تحديث</dt><dd>{UPDATED}</dd></div>
+        <div><dt>الجهة المُعدة</dt><dd>{prep}</dd></div>
+        <div><dt>تاريخ آخر تحديث</dt><dd>{upd}</dd></div>
         <div><dt>صيغة الملف</dt><dd>PDF — مقاس A4</dd></div>
         <div><dt>اللغة</dt><dd>العربية</dd></div>
       </dl>
@@ -385,7 +406,7 @@ def build_book(b):
       <ul class="buy-feats">
         <li>ملف PDF كامل — {ar(b['pages'])} صفحة</li>
         <li>يفتح على الموبايل والكمبيوتر ويُطبع</li>
-        <li>تاريخ آخر تحديث: {UPDATED}</li>
+        <li>تاريخ آخر تحديث: {upd}</li>
       </ul>
       <p class="buy-note">{note}</p>
     </aside>
