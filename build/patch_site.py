@@ -45,7 +45,23 @@ for u in urls:
         seen.add(full); order.append(full)
 head = s.split('<urlset', 1)[0]
 open_tag = '<urlset' + s.split('<urlset', 1)[1].split('>', 1)[0] + '>'
-body = ''.join(f'  <url><loc>{u}</loc><lastmod>2026-12-08</lastmod></url>\n' for u in order)
+import subprocess as _sp
+
+
+def _lastmod(u):
+    """تاريخ آخر تعديل حقيقي للصفحة من git (بدل تاريخ ثابت للكل)."""
+    fname = u.rstrip('/').rsplit('/', 1)[-1] or 'index.html'
+    if not fname.endswith('.html'):
+        return '2026-12-14'
+    try:
+        out = _sp.run(['git', '-C', str(SITE), 'log', '-1', '--format=%cs', '--', fname],
+                      capture_output=True, text=True).stdout.strip()
+    except Exception:
+        out = ''
+    return out or '2026-12-14'
+
+
+body = ''.join(f'  <url><loc>{u}</loc><lastmod>{_lastmod(u)}</lastmod></url>\n' for u in order)
 sm.write_text(head + open_tag + '\n' + body + '</urlset>\n', 'utf-8')
 print('sitemap urls', len(order))
 
