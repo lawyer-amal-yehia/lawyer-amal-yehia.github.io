@@ -1,5 +1,5 @@
 // Service worker لمكتب أمل يحيى — نسخة الكاش تُحدَّث عند كل بناء.
-const VERSION = '20261211-fixes3';
+const VERSION = '20261214-cssfix';
 const CACHE = 'amal-' + VERSION;
 const OFFLINE = 'offline.html';
 const CORE = [
@@ -10,6 +10,7 @@ const CORE = [
   'sections.html',
   'manifest.webmanifest',
   'assets/site.css',
+  'assets/ebooks.css',
   'assets/site.js',
   'assets/app.js',
   'assets/ads.js',
@@ -109,19 +110,24 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
-      const hit = await cache.match(req);
+      // الروابط بتيجي بـ?v=... والكاش متخزن من غير الـquery، فالمطابقة بتتجاهل الـquery.
+      const key = new URL(req.url);
+      key.search = '';
+      const hit = (await cache.match(key.href)) || (await cache.match(req, { ignoreSearch: true }));
       if (hit) {
         fetch(req)
-          .then((fresh) => fresh && fresh.ok && cache.put(req, fresh.clone()))
+          .then((fresh) => (fresh && fresh.ok ? cache.put(key.href, fresh.clone()) : null))
           .catch(() => {});
         return hit;
       }
       try {
         const fresh = await fetch(req);
-        if (fresh && fresh.ok) cache.put(req, fresh.clone());
+        if (fresh && fresh.ok) cache.put(key.href, fresh.clone());
         return fresh;
       } catch (e) {
-        return (await cache.match(OFFLINE)) || new Response('', { status: 504 });
+        // ملف مش موجود في الكاش والنت واقع: بنرجع رد فاضي بالنوع الصح،
+        // ومبنرجعش صفحة offline.html مكان CSS أو صورة (ده اللي كان بيسيب الصفحة بدون تنسيق).
+        return new Response('', { status: 504, statusText: 'Offline' });
       }
     })()
   );
