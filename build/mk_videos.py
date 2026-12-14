@@ -17,7 +17,7 @@ FOOT_FROM = '<li><a href="minute.html">اعرف حقك في دقيقة</a></li>'
 FOOT_TO = FOOT_FROM + '<li><a href="videos.html">فيديوهات المكتب</a></li>'
 
 src = (SITE / 'index.html').read_text('utf-8')
-BODYTOP = src[src.index('<body>'):src.index('</header>') + len('</header>')]
+BODYTOP = src[src.index('<body>'):src.index('</header>') + len('</header>')].replace('<body>', '<body class="no-fab">', 1)
 FOOTER = src[src.index('<footer'):]
 
 PAGE_CSS = """
@@ -80,7 +80,6 @@ def head(title, desc, url):
 <link rel="stylesheet" href="assets/site.css?v=20261211c">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 {PAGE_CSS}</head>
-<body class="no-fab">
 """
 
 
