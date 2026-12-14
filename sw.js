@@ -1,5 +1,5 @@
 // Service worker لمكتب أمل يحيى — نسخة الكاش تُحدَّث عند كل بناء.
-const VERSION = '20261214-cssfix';
+const VERSION = '20261214-vid1';
 const CACHE = 'amal-' + VERSION;
 const OFFLINE = 'offline.html';
 const CORE = [
@@ -45,6 +45,7 @@ const PAGES = [
   "ebooks.html",
   "templates.html",
   "products.html",
+  "videos.html",
   "minute.html",
   "poster-khula.html",
   "power.html",
@@ -88,6 +89,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // الفيديو مش بيتخزن في الكاش: بيتحمّل من الشبكة مباشرة (range requests) عشان الكاش مايتقلش.
+  if (url.pathname.startsWith('/assets/videos/') || req.destination === 'video' || req.headers.get('range')) {
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(
