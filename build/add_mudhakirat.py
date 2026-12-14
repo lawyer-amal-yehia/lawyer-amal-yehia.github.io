@@ -20,7 +20,7 @@ NEW_CAT = {
 BOOKS = [
     dict(
         slug='mudhakirat-madani',
-        pdf='مذكرات-مدني-cf33594b-f8f25b54.pdf',
+        pdf='مذكرات-الدفاع-1-المدني-a02e6f7c-00238355.pdf',
         title='مذكرات الدفاع — ١. المدني',
         short='مذكرات الدفاع ١: المدني',
         cat='namadhij', pages=41,
