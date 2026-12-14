@@ -80,7 +80,7 @@ def head(title, desc, url):
 <link rel="stylesheet" href="assets/site.css?v=20261211c">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 {PAGE_CSS}</head>
-<body>
+<body class="no-fab">
 """
 
 
