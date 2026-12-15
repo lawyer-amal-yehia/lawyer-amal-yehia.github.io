@@ -20,7 +20,7 @@ SERIES = {'codes': 'أكواد القوانين المصرية', 'library': 'ا�
 UPDATED = D['updated']
 
 src = (SITE / 'index.html').read_text('utf-8')
-BODYTOP = src[src.index('<body>'):src.index('</header>') + len('</header>')]
+BODYTOP = src[src.index('<body>'):src.index('</header>') + len('</header>')].replace('<body>', '', 1)
 FOOTER = src[src.index('<footer'):]
 
 
@@ -213,7 +213,7 @@ def build_landing():
       <p class="eyebrow">الكتب</p>
       <h2>المكتبة كاملة، مرتبة بالمجموعات</h2>
       <p class="sec-lead">كل كتاب له صفحة مستقلة فيها غلافه، ووصف محتواه، والموضوعات التي يتناولها، وعدد صفحاته، وسعره، ومعاينة مجانية لأول ثماني صفحات.</p>
-      <p class="lib-paynote">الأسعار بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. قيمة الكتب المعلنة أسعارها ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>.</p>
+      <p class="lib-paynote">الأسعار بالجنيه المصري، والطلب والدفع عبر واتساب المكتب. قيمة الكتب المعلنة أسعارها ({ar(len(PAID))} كتابًا): <b>{ar(PAID_TOTAL)} جنيهًا</b>. <a class="link-gold" href="prices.html">كل الأسعار وطريقة الشراء</a>.</p>
     </div>
     <div class="lib-chips">{''.join(chips)}</div>
     {''.join(cats_html)}
