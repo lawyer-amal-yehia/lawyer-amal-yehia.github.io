@@ -52,31 +52,60 @@
   /* ---------- التثبيت ---------- */
   var deferred = null, installed = false;
   var installBtn = document.getElementById('install-btn');
-  function showInstall() { if (installBtn) installBtn.hidden = false; }
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault(); deferred = e; showInstall();
-  });
-  window.addEventListener('appinstalled', function () { installed = true; deferred = null; if (installBtn) installBtn.hidden = true; });
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
+  function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function toast(msg) {
+    var d = document.createElement('div');
+    d.textContent = msg;
+    d.style.cssText = 'position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#0a0a0b;color:#e8d39a;padding:9px 16px;border-radius:10px;font-size:13px;z-index:99;border:1px solid rgba(201,164,76,.4);max-width:90%;text-align:center';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 2600);
+  }
+  window.HAQ_TOAST = toast;
+  function refreshInstallUI() {
+    var show = !installed && !isStandalone();
+    if (installBtn) installBtn.hidden = !show;
+    var hero = document.getElementById('hero-install');
+    if (hero) hero.hidden = !show;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    refreshInstallUI();
+  });
+  window.addEventListener('appinstalled', function () {
+    installed = true;
+    deferred = null;
+    refreshInstallUI();
+    toast('تم تثبيت «حقّك» على جهازك');
+  });
   function installFlow() {
+    if (installed || isStandalone()) { installed = true; refreshInstallUI(); return; }
     if (deferred) {
-      deferred.prompt();
-      deferred.userChoice.then(function () { deferred = null; }).catch(function () {});
+      var p = deferred;
+      deferred = null;                 // يُستخدم مرة واحدة فقط
+      p.prompt();
+      p.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          installed = true;
+          refreshInstallUI();
+          toast('تم تثبيت «حقّك» على جهازك');
+        }
+      }).catch(function () {});
       return;
     }
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    var body = ios
-      ? '<p class="small mut" style="margin:0 0 12px">التثبيت على الآيفون بيتم من متصفح سفاري:</p><ol class="ios-steps"><li>افتح التطبيق في <b>سفاري</b> (مش من جوه فيسبوك أو واتساب).</li><li>اضغط زرار المشاركة <b>􀈂</b> اللي تحت في الشريط.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p class="small mut" style="margin:0">هتلاقي أيقونة «حقّك» على شاشة الموبايل، وتفتح زي التطبيق.</p>'
-      : '<p class="small mut" style="margin:0 0 10px">افتح قائمة المتصفح (⋮) ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><p class="small mut" style="margin:0">لو مفيش الاختيار ده، التطبيق شغال عادي من المتصفح، وكل حاجة بتتفتح مرة تفضل محفوظة.</p>';
+    var body = isIOS()
+      ? '<p class="small mut" style="margin:0 0 12px">التثبيت على الآيفون بيتم من متصفح سفاري:</p><ol class="ios-steps"><li>افتح التطبيق في <b>سفاري</b> (مش من جوه فيسبوك أو واتساب).</li><li>اضغط زرار المشاركة في الشريط اللي تحت.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p class="small mut" style="margin:0">هتلاقي أيقونة «حقّك» على شاشة الموبايل، وتفتح زي التطبيق.</p>'
+      : '<p class="small mut" style="margin:0 0 10px">افتح قائمة المتصفح (⋮) ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><p class="small mut" style="margin:0">لو الاختيار ده مش موجود، افتح التطبيق من كروم أو سفاري مباشرة، وكل حاجة بتتفتح مرة تفضل محفوظة.</p>';
     openSheet('تثبيت «حقّك» على الموبايل', body);
   }
   if (installBtn) installBtn.addEventListener('click', installFlow);
   window.HAQ_INSTALL = installFlow;
-  if (isStandalone()) installed = true;
-  // على الآيفون مفيش beforeinstallprompt — بنظهر الزرار ونشرح خطوات سفاري
-  if (!installed && /iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall();
+  installed = isStandalone();
+  refreshInstallUI();
+  window.HAQ_REFRESH_INSTALL = refreshInstallUI;
 
   /* ---------- أيقونات ---------- */
   var ICON = {
@@ -100,7 +129,7 @@
     h += '<section class="hero"><h1>حقّك</h1>' +
       '<p>المكتبة القانونية، والاستشارات، وأدوات المحامي اليومية — في تطبيق واحد على هاتفك.</p>' +
       '<div class="hero-tags"><span class="tag">' + arNum(books.length) + ' كتاب</span><span class="tag">قانون المحاماة</span><span class="tag">أجندة ومحضرين</span><span class="tag">يشتغل أوفلاين</span></div>' +
-      (installed ? '' : '<button class="btn btn-gold btn-sm" type="button" style="margin-top:14px" onclick="HAQ_INSTALL()">ثبّت التطبيق على شاشتك</button>') +
+      '<button class="btn btn-gold btn-sm" id="hero-install" type="button" style="margin-top:14px" onclick="HAQ_INSTALL()">ثبّت التطبيق على شاشتك</button>' +
       '</section>';
 
     h += '<div class="quick">' +
@@ -160,6 +189,7 @@
     });
     window.scrollTo(0, 0);
     if (window.HAQ_AFTER && window.HAQ_AFTER[path]) window.HAQ_AFTER[path]();
+    if (window.HAQ_REFRESH_INSTALL) window.HAQ_REFRESH_INSTALL();
     document.title = (path === '/home' ? 'حقّك — مكتب الأستاذة أمل يحيى للمحاماة' : ({ '/library': 'المكتبة القانونية', '/prices': 'الأسعار والشراء', '/consult': 'حجز استشارة', '/tools': 'الأدوات', '/agenda': 'الأجندة القضائية', '/mahdar': 'دفتر المحضرين', '/law': 'قانون المحاماة', '/videos': 'اعرف حقك في دقيقة', '/about': 'من نحن', '/contact': 'تواصل معنا' }[path] || 'حقّك') + ' — حقّك');
   }
   window.HAQ_ROUTE = route;
