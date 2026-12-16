@@ -1,0 +1,26 @@
+{
+  "name": "حقّك — مكتب الأستاذة أمل يحيى للمحاماة",
+  "short_name": "حقّك",
+  "description": "المكتبة القانونية بالأسعار، حجز استشارة، الأجندة القضائية، دفتر المحضرين، ونص قانون المحاماة — من مكتب الأستاذة أمل يحيى.",
+  "id": "/app/",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "dir": "rtl",
+  "lang": "ar",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#0a0a0b",
+  "background_color": "#faf6ee",
+  "categories": ["business", "legal", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المكتبة القانونية", "url": "./?src=app#/library", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "الأجندة القضائية", "url": "./?src=app#/agenda", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "قانون المحاماة", "url": "./?src=app#/law", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
