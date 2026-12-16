@@ -30,6 +30,13 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null 2>&1 || sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          if [ -n "$CMDLINE" ]; then ln -sfn "$(dirname "$CMDLINE")" "$SDK/cmdline-tools/latest"; fi
+          echo "--- SDK layout"
+          ls "$SDK"
+          ls "$SDK/platforms" || true
+          ls "$SDK/build-tools" || true
+          ls "$SDK/cmdline-tools" || true
+          test -d "$SDK/platform-tools" && echo "platform-tools OK"
 
       - name: Configure Bubblewrap paths
         run: |
