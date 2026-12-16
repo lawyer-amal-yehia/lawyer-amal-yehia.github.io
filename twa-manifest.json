@@ -27,12 +27,14 @@
   "webManifestUrl": "https://lawyer-amal-yehia.github.io/app/manifest.webmanifest",
   "fallbackType": "webview",
   "features": {},
-  "alphaDependencies": { "enabled": false },
+  "alphaDependencies": {
+    "enabled": false
+  },
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
   "fullScopeUrl": "https://lawyer-amal-yehia.github.io/app/",
-  "minSdkVersion": 21,
+  "minSdkVersion": 24,
   "orientation": "portrait",
   "fingerprints": [],
   "additionalTrustedOrigins": [],
