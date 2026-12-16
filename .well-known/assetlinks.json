@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.lawyeramalyehia.haqqak",
+      "sha256_cert_fingerprints": [
+        "83:17:09:05:B5:23:71:A7:E2:7C:AC:41:AC:FD:44:B6:7F:6A:89:00:2C:FC:EB:C1:97:44:BC:69:E4:37:1E:34"
+      ]
+    }
+  }
+]
