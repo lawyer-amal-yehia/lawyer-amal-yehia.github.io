@@ -1,15 +1,15 @@
 // Service worker لتطبيق «حقّك» — نطاقه /app/ فقط، ولا يلمس صفحات الموقع
-const VERSION = 'haqqak-v3';
+const VERSION = 'haqqak-v4';
 const CACHE = VERSION;
 const CORE = [
   './',
   'index.html',
-  'app.css?v=3',
-  'app.js?v=3',
-  'views-library.js?v=3',
-  'views-tools.js?v=3',
-  'data.js?v=3',
-  'law.js?v=3',
+  'app.css?v=4',
+  'app.js?v=4',
+  'views-library.js?v=4',
+  'views-tools.js?v=4',
+  'data.js?v=4',
+  'law.js?v=4',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png'
