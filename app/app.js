@@ -53,6 +53,12 @@
   var deferred = (typeof window.__bip !== 'undefined') ? window.__bip : null;
   var installed = false;
   var installBtn = document.getElementById('install-btn');
+  var LABEL_DEFAULT = 'ثبّت التطبيق على شاشتك';
+  var LABEL_WAIT = 'بنجهّز التثبيت…';
+  var LABEL_MENU = 'التثبيت من قائمة المتصفح';
+  function log() {
+    try { console.log.apply(console, ['[install]'].concat([].slice.call(arguments))); } catch (e) {}
+  }
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
@@ -66,46 +72,50 @@
     setTimeout(function () { d.remove(); }, 2600);
   }
   window.HAQ_TOAST = toast;
-  // الزر بيظهر بس لما يكون فيه إشارة تثبيت فعلية (أو آيفون، اللي مالوش إشارة أصلًا)
+
+  function heroBtn() { return document.getElementById('hero-install'); }
+  function setLabel(txt) {
+    var b = heroBtn();
+    if (b) b.textContent = txt;
+  }
   function refreshInstallUI() {
-    var show = !installed && !isStandalone() && (!!deferred || isIOS());
+    var hideAll = installed || isStandalone();
+    var canPrompt = !!deferred;
+    var show = !hideAll && (canPrompt || isIOS());
     if (installBtn) installBtn.hidden = !show;
-    var hero = document.getElementById('hero-install');
-    if (hero) hero.hidden = !show;
+    var hero = heroBtn();
+    if (hero) {
+      hero.hidden = !show;
+      if (show) setLabel(canPrompt ? LABEL_DEFAULT : (isIOS() ? 'إزاي تثبّت على الآيفون' : LABEL_DEFAULT));
+    }
   }
   window.HAQ_INSTALL_STATE = function () {
-    return { hasPrompt: !!deferred, earlyPrompt: !!window.__bip, standalone: isStandalone(), installed: installed, ios: isIOS(), android: isAndroid() };
+    return { hasPrompt: !!deferred, earlyPrompt: !!window.__bip, standalone: isStandalone(), installed: installed, ios: isIOS(), android: isAndroid(), controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller) };
   };
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
     window.__bip = e;
+    log('beforeinstallprompt: وصل');
     refreshInstallUI();
   });
   window.addEventListener('bip-ready', function () {
     if (window.__bip) { deferred = window.__bip; refreshInstallUI(); }
   });
   window.addEventListener('appinstalled', function () {
-    installed = true;
-    deferred = null;
-    window.__bip = null;
+    installed = true; deferred = null; window.__bip = null;
+    log('appinstalled: اتثبت');
     refreshInstallUI();
     toast('تم تثبيت «حقّك» على جهازك');
   });
-  function instructions() {
-    var line = '';
-    if (isAndroid()) line = '<p class="form-note" style="margin:0 0 10px;color:#8a6a22">المتصفح مش مدّي إشارة تثبيت — استخدمي قائمة كروم (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>';
-    var body = isIOS()
-      ? '<p class="small mut" style="margin:0 0 12px">التثبيت على الآيفون بيتم من متصفح سفاري:</p><ol class="ios-steps"><li>افتح التطبيق في <b>سفاري</b> (مش من جوه فيسبوك أو واتساب).</li><li>اضغط زرار المشاركة في الشريط اللي تحت.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p class="small mut" style="margin:0">هتلاقي أيقونة «حقّك» على شاشة الموبايل، وتفتح زي التطبيق.</p>'
-      : line + '<p class="small mut" style="margin:0 0 10px">افتح قائمة المتصفح (⋮) ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><p class="small mut" style="margin:0">ولو التطبيق متثبت خلاص على جهازك، هتلاقي أيقونة «حقّك» على شاشة الموبايل.</p>';
-    openSheet('تثبيت «حقّك» على الموبايل', body);
-  }
+
   function promptNow() {
     var p = deferred;
-    deferred = null;
-    window.__bip = null;
+    deferred = null; window.__bip = null;
+    log('prompt(): بنفتح نافذة التثبيت');
     p.prompt();
     p.userChoice.then(function (choice) {
+      log('userChoice:', choice && choice.outcome);
       if (choice && choice.outcome === 'accepted') {
         installed = true;
         refreshInstallUI();
@@ -113,23 +123,85 @@
       } else {
         refreshInstallUI();
       }
-    }).catch(function () { refreshInstallUI(); });
+    }).catch(function (err) { log('userChoice error', err && err.message); refreshInstallUI(); });
   }
+
   function installFlow() {
     if (installed || isStandalone()) { installed = true; refreshInstallUI(); return; }
     if (deferred) { promptNow(); return; }
-    // ممكن الإشارة توصل متأخرة: نستنى شوية ونجرب تاني قبل ما نعرض الشرح
-    toast('بنجهّز التثبيت…');
-    setTimeout(function () {
-      if (deferred) { promptNow(); return; }
-      instructions();
-    }, 1200);
+    if (isIOS()) { iosHelp(); return; }
+    // مفيش إشارة لسه: نستنى لحد ٣ ثواني، ولو مجاتش بنقول للمستخدم يثبت من قائمة المتصفح
+    setLabel(LABEL_WAIT);
+    var waited = 0;
+    var timer = setInterval(function () {
+      waited += 300;
+      if (deferred) { clearInterval(timer); promptNow(); return; }
+      if (waited >= 3000) {
+        clearInterval(timer);
+        setLabel(LABEL_MENU);
+        log('beforeinstallprompt: مجاش خلال ٣ ثواني');
+      }
+    }, 300);
+  }
+  function iosHelp() {
+    openSheet('تثبيت «حقّك» على الآيفون', '<p class="small mut" style="margin:0 0 12px">التثبيت على الآيفون بيتم من متصفح سفاري:</p><ol class="ios-steps"><li>افتح التطبيق في <b>سفاري</b> (مش من جوه فيسبوك أو واتساب).</li><li>اضغط زرار المشاركة في الشريط اللي تحت.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p class="small mut" style="margin:0">هتلاقي أيقونة «حقّك» على شاشة الموبايل، وتفتح زي التطبيق.</p>');
   }
   if (installBtn) installBtn.addEventListener('click', installFlow);
   window.HAQ_INSTALL = installFlow;
   installed = isStandalone();
   refreshInstallUI();
   window.HAQ_REFRESH_INSTALL = refreshInstallUI;
+
+  /* ---------- تشخيص + إعادة تحميل مرة واحدة بعد ما الـSW يسيطر ---------- */
+  function logEnv(tag) {
+    log(tag, 'display-mode:', isStandalone() ? 'standalone' : 'browser',
+        '| sw.controller:', !!(navigator.serviceWorker && navigator.serviceWorker.controller) ? 'موجود' : 'مش موجود',
+        '| beforeinstallprompt:', deferred ? 'وصل' : 'لسه مجاش',
+        '| android:', isAndroid(), '| ios:', isIOS());
+    if (navigator.getInstalledRelatedApps) {
+      navigator.getInstalledRelatedApps().then(function (apps) {
+        log('getInstalledRelatedApps:', (apps || []).length);
+      }).catch(function (e) { log('getInstalledRelatedApps: مش متاح', e && e.message); });
+    } else {
+      log('getInstalledRelatedApps: مش مدعوم في المتصفح ده');
+    }
+  }
+  window.HAQ_LOG_ENV = logEnv;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+        log('SW registered. active:', !!reg.active, 'controller:', !!navigator.serviceWorker.controller);
+        if (navigator.serviceWorker.controller) return;
+        var done = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (done) return; done = true;
+          log('SW controllerchange: الـSW بقى مسيطر');
+          maybeReloadOnce();
+        });
+        setTimeout(function () { if (!done) { done = true; if (navigator.serviceWorker.controller) maybeReloadOnce(); } }, 3500);
+      }).catch(function (e) { log('SW register failed', e && e.message); });
+      logEnv(hadController ? 'load (controlled)' : 'load (first)');
+    });
+  } else {
+    log('serviceWorker: مش مدعوم');
+  }
+
+  function maybeReloadOnce() {
+    if (deferred || installed || isStandalone() || isIOS()) return;
+    var key = 'haqqak.installReload';
+    try { if (sessionStorage.getItem(key)) return; } catch (e) { return; }
+    // نتأكد إن المستخدم لسه مالمسش حاجة ووقت الصفحة قصير
+    if (window.__userTouched) return;
+    if (performance && performance.now && performance.now() > 12000) return;
+    try { sessionStorage.setItem(key, '1'); } catch (e) {}
+    log('reload مرة واحدة عشان نجيب إشارة التثبيت');
+    setTimeout(function () { location.reload(); }, 600);
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { window.__userTouched = true; }, { once: true, passive: true });
+  });
 
   /* ---------- أيقونات ---------- */
   var ICON = {
@@ -222,11 +294,6 @@
   if (document.readyState !== 'loading') route();
 
   /* ---------- العمل أوفلاين ---------- */
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
-    });
-  }
   function netState() {
     if (navigator.onLine) return;
     var b = document.createElement('div');
