@@ -69,13 +69,25 @@ for b in D['books']:
         rows.append((b['title'], N, old_n, str(N), 'مجاني — المعاينة الكتاب كله'))
         continue
 
-    K = 3 if N < 15 else max(3, min(12, int(N * 0.30)))
+    K = 3 if N < 15 else max(3, min(12, int(N * 0.30 + 0.5)))
     tp = text_pages(src)[:N]
+
+    BIDI_ALL = dict.fromkeys(map(ord, '\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069'), None)
+    FRONT = ('التحقق', 'ما لم يكتمل', 'دليل سريع', 'التعديلات والفروق', 'المصادر',
+             'كيف تستخدم', 'جداول مرجعية', 'حالة القانون', 'حالة القانونين')
+
+    def first_line(i):
+        ls = [l.strip().translate(BIDI_ALL) for l in tp[i - 1].splitlines() if l.strip()]
+        return ls[0] if ls else ''
 
     def art(i):
         return sum(1 for l in tp[i - 1].splitlines() if 'مادة' in l)
 
-    toc_like = {i for i in range(2, N + 1) if art(i) >= 10}
+    def head_fehers(i):
+        ls = [l.strip() for l in tp[i - 1].splitlines() if l.strip()][:3]
+        return any('الفهرس' in l for l in ls)
+
+    toc_like = {i for i in range(2, N + 1) if art(i) >= 10 or head_fehers(i)}
     has = [i for i in range(1, N + 1) if 'فهرس' in tp[i - 1]]
     back = [h for h in has if h > N * 0.6]
     if back:
@@ -85,14 +97,7 @@ for b in D['books']:
     else:
         index_page = N
 
-    FRONT = ('التحقق', 'ما لم يكتمل', 'دليل سريع', 'التعديلات والفروق', 'المصادر',
-             'كيف تستخدم', 'جداول مرجعية', 'حالة القانون', 'حالة القانونين')
     if N < 15:
-        BIDI = dict.fromkeys(map(ord, '\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069'), None)
-
-        def first_line(i):
-            ls = [l.strip().translate(BIDI) for l in tp[i - 1].splitlines() if l.strip()]
-            return ls[0] if ls else ''
         m = next((i for i in range(2, N + 1)
                   if i != index_page and i not in toc_like
                   and not first_line(i).startswith(FRONT)), None)
@@ -104,7 +109,8 @@ for b in D['books']:
         front = [1]
         i = start
         while len(front) < K - 1 and i <= N:
-            if i != index_page and i not in toc_like:
+            if (i != index_page and i not in toc_like
+                    and not first_line(i).startswith(FRONT)):
                 front.append(i)
             i += 1
 
