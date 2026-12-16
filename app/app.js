@@ -75,6 +75,8 @@
   if (installBtn) installBtn.addEventListener('click', installFlow);
   window.HAQ_INSTALL = installFlow;
   if (isStandalone()) installed = true;
+  // على الآيفون مفيش beforeinstallprompt — بنظهر الزرار ونشرح خطوات سفاري
+  if (!installed && /iphone|ipad|ipod/i.test(navigator.userAgent)) showInstall();
 
   /* ---------- أيقونات ---------- */
   var ICON = {
