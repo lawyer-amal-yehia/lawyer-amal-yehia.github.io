@@ -50,12 +50,14 @@
   document.getElementById('sheet-close').addEventListener('click', closeSheet);
 
   /* ---------- التثبيت ---------- */
-  var deferred = null, installed = false;
+  var deferred = (typeof window.__bip !== 'undefined') ? window.__bip : null;
+  var installed = false;
   var installBtn = document.getElementById('install-btn');
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
   function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function isAndroid() { return /android/i.test(navigator.userAgent); }
   function toast(msg) {
     var d = document.createElement('div');
     d.textContent = msg;
@@ -64,42 +66,64 @@
     setTimeout(function () { d.remove(); }, 2600);
   }
   window.HAQ_TOAST = toast;
+  // الزر بيظهر بس لما يكون فيه إشارة تثبيت فعلية (أو آيفون، اللي مالوش إشارة أصلًا)
   function refreshInstallUI() {
-    var show = !installed && !isStandalone();
+    var show = !installed && !isStandalone() && (!!deferred || isIOS());
     if (installBtn) installBtn.hidden = !show;
     var hero = document.getElementById('hero-install');
     if (hero) hero.hidden = !show;
   }
+  window.HAQ_INSTALL_STATE = function () {
+    return { hasPrompt: !!deferred, earlyPrompt: !!window.__bip, standalone: isStandalone(), installed: installed, ios: isIOS(), android: isAndroid() };
+  };
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
+    window.__bip = e;
     refreshInstallUI();
+  });
+  window.addEventListener('bip-ready', function () {
+    if (window.__bip) { deferred = window.__bip; refreshInstallUI(); }
   });
   window.addEventListener('appinstalled', function () {
     installed = true;
     deferred = null;
+    window.__bip = null;
     refreshInstallUI();
     toast('تم تثبيت «حقّك» على جهازك');
   });
-  function installFlow() {
-    if (installed || isStandalone()) { installed = true; refreshInstallUI(); return; }
-    if (deferred) {
-      var p = deferred;
-      deferred = null;                 // يُستخدم مرة واحدة فقط
-      p.prompt();
-      p.userChoice.then(function (choice) {
-        if (choice && choice.outcome === 'accepted') {
-          installed = true;
-          refreshInstallUI();
-          toast('تم تثبيت «حقّك» على جهازك');
-        }
-      }).catch(function () {});
-      return;
-    }
+  function instructions() {
+    var line = '';
+    if (isAndroid()) line = '<p class="form-note" style="margin:0 0 10px;color:#8a6a22">المتصفح مش مدّي إشارة تثبيت — استخدمي قائمة كروم (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>';
     var body = isIOS()
       ? '<p class="small mut" style="margin:0 0 12px">التثبيت على الآيفون بيتم من متصفح سفاري:</p><ol class="ios-steps"><li>افتح التطبيق في <b>سفاري</b> (مش من جوه فيسبوك أو واتساب).</li><li>اضغط زرار المشاركة في الشريط اللي تحت.</li><li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>«إضافة»</b>.</li></ol><p class="small mut" style="margin:0">هتلاقي أيقونة «حقّك» على شاشة الموبايل، وتفتح زي التطبيق.</p>'
-      : '<p class="small mut" style="margin:0 0 10px">افتح قائمة المتصفح (⋮) ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><p class="small mut" style="margin:0">لو الاختيار ده مش موجود، افتح التطبيق من كروم أو سفاري مباشرة، وكل حاجة بتتفتح مرة تفضل محفوظة.</p>';
+      : line + '<p class="small mut" style="margin:0 0 10px">افتح قائمة المتصفح (⋮) ثم اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.</p><p class="small mut" style="margin:0">ولو التطبيق متثبت خلاص على جهازك، هتلاقي أيقونة «حقّك» على شاشة الموبايل.</p>';
     openSheet('تثبيت «حقّك» على الموبايل', body);
+  }
+  function promptNow() {
+    var p = deferred;
+    deferred = null;
+    window.__bip = null;
+    p.prompt();
+    p.userChoice.then(function (choice) {
+      if (choice && choice.outcome === 'accepted') {
+        installed = true;
+        refreshInstallUI();
+        toast('تم تثبيت «حقّك» على جهازك');
+      } else {
+        refreshInstallUI();
+      }
+    }).catch(function () { refreshInstallUI(); });
+  }
+  function installFlow() {
+    if (installed || isStandalone()) { installed = true; refreshInstallUI(); return; }
+    if (deferred) { promptNow(); return; }
+    // ممكن الإشارة توصل متأخرة: نستنى شوية ونجرب تاني قبل ما نعرض الشرح
+    toast('بنجهّز التثبيت…');
+    setTimeout(function () {
+      if (deferred) { promptNow(); return; }
+      instructions();
+    }, 1200);
   }
   if (installBtn) installBtn.addEventListener('click', installFlow);
   window.HAQ_INSTALL = installFlow;
