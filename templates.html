@@ -39,6 +39,7 @@
 <meta name="application-name" content="أمل يحيى">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=20261211c">
+<link rel="stylesheet" href="assets/templates-identity.css?v=20261219">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://lawyer-amal-yehia.github.io/templates.html#page","url":"https://lawyer-amal-yehia.github.io/templates.html","name":"صيغ الدعاوى والمذكرات القانونية | مكتب الأستاذة أمل يحيى للمحاماة","description":"مكتبة صيغ جاهزة لصحف الدعاوى والمذكرات القانونية والإنذارات وطلبات التنفيذ والأوامر على العرائض في الأسرة والجنح والجنايات والمدني والتجاري ومجلس الدولة، للتحميل مجانًا بصيغة وورد وPDF.","inLanguage":"ar","isPartOf":{"@id":"https://lawyer-amal-yehia.github.io/#website"},"about":{"@id":"https://lawyer-amal-yehia.github.io/#legalservice"},"publisher":{"@id":"https://lawyer-amal-yehia.github.io/#legalservice"}}</script>
 </head>
@@ -107,7 +108,7 @@
 
 <section class="sec">
   <div class="wrap">
-    <p class="tpl-intro">اضغط على نوع المستند لتظهر صيغه في الحال، ثم اختر المحكمة والصيغة: زر وورد لتعديلها عندك، وزر PDF للاطلاع والطباعة. التحميل مجاني ولا يحتاج تسجيلًا أو حسابًا.</p>
+    <p class="tpl-intro">اضغط على نوع المستند لتظهر صيغه في الحال، ثم اختر المحكمة والصيغة: زر وورد لتعديلها عندك، وزر PDF للاطلاع والطباعة، وزر «بهوية المكتب» لطباعتها بترويسة مكتبك وتوقيعك وتاريخ. التحميل مجاني ولا يحتاج تسجيلًا أو حسابًا.</p>
     <a class="tpl-ext" href="https://www.cc.gov.eg/judgments_search" target="_blank" rel="noopener">
       <span class="tpl-ext-txt">
         <strong>أحكام محكمة النقض</strong>
@@ -115,6 +116,38 @@
       </span>
       <span class="tpl-ext-go" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></span>
     </a>
+    <div class="idcard" id="identity">
+      <details class="idcard-box" open>
+        <summary class="idcard-sum"><span>هوية المكتب — تظهر على كل صيغة تطبعها</span></summary>
+        <div class="idcard-body">
+          <p class="idcard-lead">املأ بيانات مكتبك وارفع الشعار والتوقيع مرة واحدة. بعد كده أي صيغة في الصفحة دي فيها زر «بهوية المكتب» يطلعها بترويسة مكتبك فوق وتوقيعك والتاريخ تحت، بملف PDF جاهز. البيانات بتتحفظ على جهازك فقط ومش بتترفع على أي سيرفر.</p>
+          <form class="idcard-form" id="identity-form" autocomplete="off">
+            <label>اسم المكتب
+              <input type="text" name="office" placeholder="مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية">
+            </label>
+            <label>الاسم والصفة
+              <input type="text" name="title" placeholder="أمل يحيى — المحامية بالاستئناف العالي ومجلس الدولة">
+            </label>
+            <label>التليفون
+              <input type="tel" name="phone" placeholder="01015748999">
+            </label>
+            <label>الشعار (صورة)
+              <input type="file" name="logo" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <label>التوقيع (صورة)
+              <input type="file" name="sign" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <div class="idcard-act">
+              <button class="btn btn-gold" type="submit">حفظ الهوية</button>
+              <button class="btn btn-line" type="button" id="identity-clear">مسح</button>
+              <a class="btn btn-ghost" href="tpl-print.html?demo=1">معاينة الطباعة</a>
+            </div>
+            <div class="idcard-thumbs" id="identity-thumbs"></div>
+            <p class="idcard-status" id="identity-status" role="status"></p>
+          </form>
+        </div>
+      </details>
+    </div>
     <div class="tpl-cats"><details class="tpl-cat" name="tpl-cat" id="cat-claims">
       <summary class="tpl-cat-btn"><span class="tpl-cat-lbl">صحف الدعاوى</span><span class="tpl-cat-n">146</span><span class="tpl-cat-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
       <div class="tpl-cat-body">
@@ -792,7 +825,233 @@
         </li></ul>
         </div>
       </div>
-    </details></div>
+    </details><details class="tpl-cat" name="tpl-cat" id="cat-marshal">
+      <summary class="tpl-cat-btn"><span class="tpl-cat-lbl">إعلانات المحضرين</span><span class="tpl-cat-n">8</span><span class="tpl-cat-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="tpl-cat-body">
+        <div class="tpl-group">
+          <h2 class="tpl-h">إعلانات المحضرين</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">إعلان بصحيفة دعوى</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-summons.docx" download="إعلان بصحيفة دعوى.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-summons.pdf" download="إعلان بصحيفة دعوى.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">إعلان بصحيفة دعوى لشخص معنوي (شركة أو جهة إدارية)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-summons-entity.docx" download="إعلان بصحيفة دعوى لشخص معنوي (شركة أو جهة إدارية).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-summons-entity.pdf" download="إعلان بصحيفة دعوى لشخص معنوي (شركة أو جهة إدارية).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">إعلان بإنذار رسمي على يد محضر</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-warning.docx" download="إعلان بإنذار رسمي على يد محضر.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-warning.pdf" download="إعلان بإنذار رسمي على يد محضر.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">إعلان بحكم</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-judgment.docx" download="إعلان بحكم.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-judgment.pdf" download="إعلان بحكم.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">تكليف محضر بالإعلان</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-order.docx" download="تكليف محضر بالإعلان.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-order.pdf" download="تكليف محضر بالإعلان.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إعلان بالنشر في جريدة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-publish.docx" download="طلب إعلان بالنشر في جريدة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-publish.pdf" download="طلب إعلان بالنشر في جريدة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إعلان بطريق اللصق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-posting.docx" download="طلب إعلان بطريق اللصق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-posting.pdf" download="طلب إعلان بطريق اللصق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">إعلان لشخص مقيم بالخارج</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/marshal/marshal-abroad.docx" download="إعلان لشخص مقيم بالخارج.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/marshal/marshal-abroad.pdf" download="إعلان لشخص مقيم بالخارج.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="tpl-cat" name="tpl-cat" id="cat-prosecution">
+      <summary class="tpl-cat-btn"><span class="tpl-cat-lbl">طلبات النيابة العامة والمحكمة</span><span class="tpl-cat-n">28</span><span class="tpl-cat-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="tpl-cat-body">
+        <div class="tpl-group">
+          <h2 class="tpl-h">نيابة الجنح</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إخلاء سبيل (نيابة الجنح)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-release.docx" download="طلب إخلاء سبيل (نيابة الجنح).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-release.pdf" download="طلب إخلاء سبيل (نيابة الجنح).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ضم أوراق ومستندات إلى التحقيق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-attach.docx" download="طلب ضم أوراق ومستندات إلى التحقيق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-attach.pdf" download="طلب ضم أوراق ومستندات إلى التحقيق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب سماع شاهد (نيابة الجنح)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-witness.docx" download="طلب سماع شاهد (نيابة الجنح).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-witness.pdf" download="طلب سماع شاهد (نيابة الجنح).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب مناظرة وندب طبيب شرعي</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-medical.docx" download="طلب مناظرة وندب طبيب شرعي.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-medical.pdf" download="طلب مناظرة وندب طبيب شرعي.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب فض حرز وفحصه</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-exhibit.docx" download="طلب فض حرز وفحصه.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-exhibit.pdf" download="طلب فض حرز وفحصه.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب صورة من أوراق التحقيق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-copy.docx" download="طلب صورة من أوراق التحقيق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-copy.pdf" download="طلب صورة من أوراق التحقيق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب استكمال التحقيق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-complete.docx" download="طلب استكمال التحقيق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-complete.pdf" download="طلب استكمال التحقيق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إفادة أو استعلام من جهة رسمية</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-misd-inquiry.docx" download="طلب إفادة أو استعلام من جهة رسمية.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-misd-inquiry.pdf" download="طلب إفادة أو استعلام من جهة رسمية.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+        <div class="tpl-group">
+          <h2 class="tpl-h">نيابة الأسرة</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إخلاء سبيل في جنحة امتناع عن سداد النفقة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-release.docx" download="طلب إخلاء سبيل في جنحة امتناع عن سداد النفقة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-release.pdf" download="طلب إخلاء سبيل في جنحة امتناع عن سداد النفقة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إفادة من مكتب تسوية المنازعات الأسرية</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-reconciliation.docx" download="طلب إفادة من مكتب تسوية المنازعات الأسرية.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-reconciliation.pdf" download="طلب إفادة من مكتب تسوية المنازعات الأسرية.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ضم مستندات (نيابة الأسرة)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-attach.docx" download="طلب ضم مستندات (نيابة الأسرة).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-attach.pdf" download="طلب ضم مستندات (نيابة الأسرة).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب سماع شاهد (نيابة الأسرة)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-witness.docx" download="طلب سماع شاهد (نيابة الأسرة).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-witness.pdf" download="طلب سماع شاهد (نيابة الأسرة).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب استعلام عن صحيفة الحالة الجنائية</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-criminalrecord.docx" download="طلب استعلام عن صحيفة الحالة الجنائية.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-criminalrecord.pdf" download="طلب استعلام عن صحيفة الحالة الجنائية.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب صورة من محضر الشرطة وأوراق التحقيق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fam-policecopy.docx" download="طلب صورة من محضر الشرطة وأوراق التحقيق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fam-policecopy.pdf" download="طلب صورة من محضر الشرطة وأوراق التحقيق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+        <div class="tpl-group">
+          <h2 class="tpl-h">نيابة الجنايات</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إخلاء سبيل بضمان (نيابة الجنايات)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-bail.docx" download="طلب إخلاء سبيل بضمان (نيابة الجنايات).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-bail.pdf" download="طلب إخلاء سبيل بضمان (نيابة الجنايات).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ندب طبيب شرعي أو لجنة طبية</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-medical.docx" download="طلب ندب طبيب شرعي أو لجنة طبية.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-medical.pdf" download="طلب ندب طبيب شرعي أو لجنة طبية.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ضم أوراق قضية أخرى</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-othercase.docx" download="طلب ضم أوراق قضية أخرى.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-othercase.pdf" download="طلب ضم أوراق قضية أخرى.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب سماع شاهد (نيابة الجنايات)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-witness.docx" download="طلب سماع شاهد (نيابة الجنايات).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-witness.pdf" download="طلب سماع شاهد (نيابة الجنايات).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب معاينة ومناظرة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-inspection.docx" download="طلب معاينة ومناظرة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-inspection.pdf" download="طلب معاينة ومناظرة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب فض أحراز</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-exhibits.docx" download="طلب فض أحراز.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-exhibits.pdf" download="طلب فض أحراز.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب تصوير التحقيقات</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-copies.docx" download="طلب تصوير التحقيقات.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-copies.pdf" download="طلب تصوير التحقيقات.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">تقديم مذكرة دفاع أمام النيابة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/pros-fel-memo.docx" download="تقديم مذكرة دفاع أمام النيابة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/pros-fel-memo.pdf" download="تقديم مذكرة دفاع أمام النيابة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+        <div class="tpl-group">
+          <h2 class="tpl-h">المدني</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ندب خبير</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-expert.docx" download="طلب ندب خبير.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-expert.pdf" download="طلب ندب خبير.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب ضم مستندات (مدني)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-attach.docx" download="طلب ضم مستندات (مدني).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-attach.pdf" download="طلب ضم مستندات (مدني).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إحالة الدعوى إلى التحقيق</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-investigation.docx" download="طلب إحالة الدعوى إلى التحقيق.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-investigation.pdf" download="طلب إحالة الدعوى إلى التحقيق.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب تأجيل لنقد مستند أو سماع شاهد</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-adjourn.docx" download="طلب تأجيل لنقد مستند أو سماع شاهد.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-adjourn.pdf" download="طلب تأجيل لنقد مستند أو سماع شاهد.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب شطب الدعوى لترك الخصومة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-strike.docx" download="طلب شطب الدعوى لترك الخصومة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-strike.pdf" download="طلب شطب الدعوى لترك الخصومة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">طلب إعادة الدعوى إلى المرافعة بعد الشطب</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/prosecution/civil-reopen.docx" download="طلب إعادة الدعوى إلى المرافعة بعد الشطب.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/prosecution/civil-reopen.pdf" download="طلب إعادة الدعوى إلى المرافعة بعد الشطب.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <details class="tpl-cat" name="tpl-cat" id="cat-police">
+      <summary class="tpl-cat-btn"><span class="tpl-cat-lbl">شكاوى الشرطة</span><span class="tpl-cat-n">8</span><span class="tpl-cat-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+      <div class="tpl-cat-body">
+        <div class="tpl-group">
+          <h2 class="tpl-h">شكاوى الشرطة</h2>
+          <ul class="tpl-list">
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى تعدٍّ بالضرب</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-assault.docx" download="شكوى تعدٍّ بالضرب.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-assault.pdf" download="شكوى تعدٍّ بالضرب.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى سرقة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-theft.docx" download="شكوى سرقة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-theft.pdf" download="شكوى سرقة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى نصب</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-fraud.docx" download="شكوى نصب.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-fraud.pdf" download="شكوى نصب.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى خيانة أمانة</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-breach-trust.docx" download="شكوى خيانة أمانة.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-breach-trust.pdf" download="شكوى خيانة أمانة.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى إتلاف</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-damage.docx" download="شكوى إتلاف.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-damage.pdf" download="شكوى إتلاف.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى سب وقذف</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-defamation.docx" download="شكوى سب وقذف.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-defamation.pdf" download="شكوى سب وقذف.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى جريمة إلكترونية (احتيال أو انتحال)</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-cyber.docx" download="شكوى جريمة إلكترونية (احتيال أو انتحال).docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-cyber.pdf" download="شكوى جريمة إلكترونية (احتيال أو انتحال).pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+        <li class="tpl-row">
+          <span class="tpl-name">شكوى ضد مجهول</span>
+          <span class="tpl-dl"><a class="tpl-btn" href="assets/templates/police/police-unknown.docx" download="شكوى ضد مجهول.docx"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>وورد</span></a><a class="tpl-btn tpl-btn-line" href="assets/templates/police/police-unknown.pdf" download="شكوى ضد مجهول.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg><span>PDF</span></a></span>
+        </li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <div class="tpl-free" id="cat-free">
+      <h2>دعوى حرة / طلب حر</h2>
+      <p>مش لاقي الصيغة اللي محتاجها؟ اكتب الدعوى أو الطلب بنفسك في محرر فاضي، واطبعه على A4 بترويسة مكتبك وتوقيعك وتاريخ في الحال. اللي بتكتبه بيتحفظ على جهازك لوحده.</p>
+      <a class="btn btn-gold" href="tpl-editor.html">افتح المحرر الحر</a>
+    </div>
+</div>
     <p class="disclaimer">هذه الصيغ للاسترشاد، وتُعدّل حسب وقائع كل ملف ومستنداته، ولا تُعد رأيًا قانونيًا في واقعة بعينها.</p>
   </div>
 </section>
@@ -862,5 +1121,6 @@
 </footer>
 <a class="wa-fab" href="https://wa.me/201015748999" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.6 3.2 1.2 3.2.8 3.8.8.6 0 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3Z"/><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
 <script src="assets/site.js" type="module"></script>
+<script src="assets/templates-identity.js?v=20261219"></script>
 </body>
 </html>

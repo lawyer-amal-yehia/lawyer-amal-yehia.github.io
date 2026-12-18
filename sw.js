@@ -1,5 +1,5 @@
 // Service worker لمكتب أمل يحيى — نسخة الكاش تُحدَّث عند كل بناء.
-const VERSION = '20261214-vid1';
+const VERSION = '20261219-id1';
 const CACHE = 'amal-' + VERSION;
 const OFFLINE = 'offline.html';
 const CORE = [
@@ -12,6 +12,8 @@ const CORE = [
   'assets/site.css',
   'assets/ebooks.css',
   'assets/site.js',
+  'assets/templates-identity.css',
+  'assets/templates-identity.js',
   'assets/app.js',
   'assets/ads.js',
   'assets/fonts/fonts.css',
@@ -44,6 +46,8 @@ const PAGES = [
   "library.html",
   "ebooks.html",
   "templates.html",
+  "tpl-print.html",
+  "tpl-editor.html",
   "products.html",
   "videos.html",
   "minute.html",
