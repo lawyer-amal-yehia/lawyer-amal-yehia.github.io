@@ -22,11 +22,24 @@ const EXTRA = [
   '../assets/fonts/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscSCyS4J0.woff2'
 ];
 
+let warming = false;
+// يعيد بناء الكاش لو اتمسح (مثلاً عامل الخدمة بتاع الموقع الأساسي نضّف الكاشات)
+async function warm(force) {
+  if (warming) return;
+  warming = true;
+  try {
+    const c = await caches.open(CACHE);
+    const have = await c.keys();
+    if (force || !have.length) {
+      await c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {});
+      await Promise.all(EXTRA.map((u) => c.add(u).catch(() => {})));
+    }
+  } catch (err) {} finally { warming = false; }
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
-    await c.addAll(CORE.map((u) => new Request(u, { cache: 'reload' }))).catch(() => {});
-    await Promise.all(EXTRA.map((u) => c.add(u).catch(() => {})));
+    await warm(true);
     self.skipWaiting();
   })());
 });
@@ -55,7 +68,9 @@ self.addEventListener('fetch', (e) => {
         return fresh;
       } catch (err) {
         const c = await caches.open(CACHE);
-        return (await c.match('index.html')) || (await c.match('./')) || Response.error();
+        let hit = (await c.match('index.html')) || (await c.match('./'));
+        if (!hit) { await warm(true); hit = (await c.match('index.html')) || (await c.match('./')); }
+        return hit || Response.error();
       }
     })());
     return;
@@ -69,6 +84,9 @@ self.addEventListener('fetch', (e) => {
       if (res && res.ok) c.put(req, res.clone());
       return res;
     }).catch(() => null);
-    return hit || (await net) || Response.error();
+    const res = hit || (await net);
+    if (res) return res;
+    await warm(true);
+    return (await c.match(req, { ignoreSearch: false })) || Response.error();
   })());
 });
