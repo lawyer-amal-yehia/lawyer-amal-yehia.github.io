@@ -113,6 +113,11 @@ def wa_buy(b):
     return 'https://wa.me/201015748999?text=' + quote(msg)
 
 
+def wa_ask_book(b):
+    msg = f"السلام عليكم، عايزة أسأل عن كتاب «{b['title']}» من المكتبة القانونية الإلكترونية."
+    return 'https://wa.me/201015748999?text=' + quote(msg)
+
+
 def notice_box(b):
     n = b.get('notice')
     if not n:
@@ -138,7 +143,8 @@ def card(b):
         price = f"{ar(b['price'])} ج.م"
     preview_btn = f'<a class="btn btn-line btn-sm" href="{preview(b)}" target="_blank" rel="noopener">معاينة</a>'
     if pending:
-        buy_btn = '<span class="btn btn-gold btn-sm" disabled aria-disabled="true">اطلب على واتساب</span>'
+        buy_btn = (f'<a class="btn btn-gold btn-sm" href="{wa_ask_book(b)}" target="_blank" '
+                   f'rel="noopener">اسأل عن الكتاب على واتساب</a>')
     elif b['price']:
         buy_btn = f'<a class="btn btn-gold btn-sm" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>'
     else:
@@ -323,6 +329,9 @@ def build_book(b):
     c = CATS[b['cat']]
     series = SERIES[b['series']]
     pending = b.get('pending')
+    ask_line = '' if pending else (
+        f'<a class="btn btn-line btn-block" href="{wa_ask_book(b)}" target="_blank" '
+        f'rel="noopener">اسأل عن الكتاب على واتساب</a>')
     upd = b.get('updated', UPDATED)
     prep = b.get('prepared',
                   'مكتب الأستاذة أمل يحيى للمحاماة والاستشارات القانونية — النصوص الرسمية للقوانين المصرية')
@@ -341,16 +350,16 @@ def build_book(b):
 
     if pending:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">يُعلن قريبًا</span></div>
-      <span class="btn btn-gold btn-block" disabled aria-disabled="true">اطلب على واتساب</span>
+      <a class="btn btn-gold btn-block" href="{wa_ask_book(b)}" target="_blank" rel="noopener">اسأل عن الكتاب على واتساب</a>
       <p class="buy-soon">الطلب يتاح بعد إعلان السعر</p>"""
-        price_line = '<p class="book-priceline"><b>السعر يُعلن قريبًا</b> — الكتاب متاح للمعاينة الآن، والطلب على واتساب المكتب يتاح بعد إعلان السعر.'
+        price_line = '<p class="book-priceline"><b>السعر يُعلن قريبًا</b> — الكتاب متاح للمعاينة الآن، وتقدر تسأل عنه على واتساب المكتب، والطلب يتاح بعد إعلان السعر.'
         note = 'الطلب والدفع عبر واتساب المكتب بعد إعلان السعر.'
-        cta_buy = '<span class="btn btn-line" disabled aria-disabled="true">اطلب على واتساب</span>'
+        cta_buy = f'<a class="btn btn-line" href="{wa_ask_book(b)}" target="_blank" rel="noopener">اسأل عن الكتاب على واتساب</a>'
     elif b['price']:
         price_block = f"""<div class="buy-row"><span>السعر</span><span class="buy-price">{ar(b['price'])} ج.م</span></div>
       <a class="btn btn-gold btn-block" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>
       <p class="buy-soon">الطلب والدفع عبر واتساب المكتب</p>"""
-        price_line = f'<p class="book-priceline"><b>{ar(b["price"])} جنيهًا مصريًا</b> — الطلب والدفع عبر واتساب المكتب <bdi dir="ltr">01015748999</bdi>، والملف يوصلك بعد تأكيد الطلب.</p>'
+        price_line = f'<p class="book-priceline"><b>{ar(b["price"])} جنيهًا مصريًا</b> — الطلب والدفع عبر واتساب المكتب، والملف يوصلك بعد تأكيد الطلب.</p>'
         note = 'الأسعار بالجنيه المصري. الطلب والدفع عبر واتساب، والملف يوصلك بعد تأكيد الطلب.'
         cta_buy = f'<a class="btn btn-line" href="{wa_buy(b)}" target="_blank" rel="noopener">اطلب على واتساب</a>'
     else:
@@ -402,7 +411,7 @@ def build_book(b):
     <aside class="buybox" id="buy" data-sku="ebook-{b['slug']}" data-title="{html.escape(b['title'])}" data-pages="{b['pages']}" data-price-egp="{b['price'] or ''}">
       <h3>طلب الكتاب</h3>
       {price_block}
-      <a class="btn btn-line btn-block" href="{wa}" target="_blank" rel="noopener">اسأل عن الكتاب على واتساب</a>
+      {ask_line}
       <ul class="buy-feats">
         <li>ملف PDF كامل — {ar(b['pages'])} صفحة</li>
         <li>يفتح على الموبايل والكمبيوتر ويُطبع</li>

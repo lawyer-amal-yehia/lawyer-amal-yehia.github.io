@@ -25,11 +25,17 @@ def wa_buy(b):
     return 'https://wa.me/201015748999?text=' + quote(msg)
 
 
+def wa_ask_book(b):
+    msg = f"السلام عليكم، عايزة أسأل عن كتاب «{b['title']}» من المكتبة القانونية الإلكترونية."
+    return 'https://wa.me/201015748999?text=' + quote(msg)
+
+
 def row(b):
     c = CATS[b['cat']]
     if b.get('pending'):
         price = '<span class="pr-pending">السعر يُعلن قريبًا</span>'
-        act = '<span class="btn btn-gold btn-sm" disabled aria-disabled="true">اطلب على واتساب</span>'
+        act = (f'<a class="btn btn-gold btn-sm" href="{wa_ask_book(b)}" target="_blank" rel="noopener">'
+               f'اسأل عن الكتاب على واتساب</a>')
     elif not b['price']:
         price = '<span class="pr-free">مجانًا</span>'
         act = f'<a class="btn btn-line btn-sm" href="assets/ebooks/preview/{b["slug"]}.pdf" download>تحميل مجانًا</a>'
