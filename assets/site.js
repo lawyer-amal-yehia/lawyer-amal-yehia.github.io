@@ -228,21 +228,10 @@ function initInstall(root = document) {
     });
 
   if (go)
-    go.addEventListener('click', async () => {
-      if (deferred) {
-        deferred.prompt();
-        try {
-          await deferred.userChoice;
-        } catch (e) {}
-        deferred = null;
-        bar.hidden = true;
-        return;
-      }
-      alert(
-        isIOS
-          ? 'للتثبيت على iPhone:\n١) اضغط زر المشاركة في أسفل سفاري.\n٢) اختر «إضافة إلى الشاشة الرئيسية».\n٣) اضغط «إضافة».'
-          : 'للتثبيت على أندرويد:\n١) افتح قائمة المتصفح (⋮).\n٢) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».'
-      );
+    go.addEventListener('click', () => {
+      // زر التثبيت بيفتح تطبيق «حقّك» على /app/ — والتثبيت بيتم من هناك
+      bar.hidden = true;
+      location.href = '/app/';
     });
 }
 

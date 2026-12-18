@@ -348,6 +348,9 @@ ul{margin:0;padding:0;list-style:none}
 .brand-ftr{margin-bottom:16px}
 .ftr-tag{font-size:14px;line-height:1.8;color:#9c9384;max-width:34ch}
 .ftr-human{font:700 16px/1.6 var(--serif);color:var(--gold);margin:0 0 18px}
+.ftr-app{font:600 14px/1.7 var(--sans);color:#cfc6b4;margin:0 0 18px}
+.ftr-app a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(201,164,76,.45)}
+.ftr-app a:hover{color:#f0dfae}
 .ftr-social{display:flex;gap:10px;flex-wrap:wrap}
 .ftr-brand{min-width:0}
 .ftr-social a{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid rgba(201,164,76,.3);border-radius:2px;text-decoration:none;color:var(--gold-lt);font:500 12.5px/1 var(--sans)}
