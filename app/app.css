@@ -137,6 +137,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .tool-b b{display:block;font-size:14.5px}
 .tool-b span{font-size:11.5px;color:var(--mut)}
 .tool-go{color:var(--gold-dp);font-size:18px}
+.svc-n{font-weight:700;font-size:15px;color:var(--gold-dp)}
 
 /* ---------- سجلات (أجندة/محضرين) ---------- */
 .rec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;position:relative}

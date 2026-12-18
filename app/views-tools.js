@@ -211,7 +211,7 @@
   function loadLaw(cb) {
     if (window.HAQ_LAW) { cb(); return; }
     var s = document.createElement('script');
-    s.src = 'law.js?v=3';
+    s.src = 'law.js?v=5';
     s.onload = cb;
     s.onerror = function () { document.getElementById('law-body').innerHTML = '<div class="empty">تعذر تحميل نص القانون. اتأكد من الإنترنت وحاول تاني.</div>'; };
     document.head.appendChild(s);

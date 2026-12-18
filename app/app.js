@@ -230,6 +230,7 @@
 
     h += '<div class="quick">' +
       qItem('#/consult', ICON.consult, 'استشارة قانونية', 'بالحجز على أرقام المكتب') +
+      qItem('#/services', ICON.law, 'الخدمات القانونية', 'خمسة عشر فرع عمل للمكتب') +
       qItem('#/library', ICON.book, 'المكتبة القانونية', arNum(books.length) + ' كتاب بالأسعار') +
       qItem('#/law', ICON.law, 'قانون المحاماة', 'النص الكامل بالبحث') +
       qItem('#/agenda', ICON.cal, 'الأجندة القضائية', 'جلساتك على جهازك') +
@@ -263,6 +264,7 @@
     '/library': function () { return window.HAQ_VIEW_LIBRARY(); },
     '/prices': function () { return window.HAQ_VIEW_PRICES(); },
     '/consult': function () { return window.HAQ_VIEW_CONSULT(); },
+    '/services': function () { return window.HAQ_VIEW_SERVICES(); },
     '/tools': function () { return window.HAQ_VIEW_TOOLS(); },
     '/agenda': function () { return window.HAQ_VIEW_AGENDA(); },
     '/mahdar': function () { return window.HAQ_VIEW_MAHDAR(); },
@@ -271,7 +273,7 @@
     '/about': function () { return window.HAQ_VIEW_ABOUT(); },
     '/contact': function () { return window.HAQ_VIEW_CONTACT(); }
   };
-  var TAB_OF = { '/home': 'home', '/library': 'library', '/prices': 'library', '/law': 'law', '/tools': 'tools', '/agenda': 'tools', '/mahdar': 'tools', '/consult': 'consult', '/videos': 'home', '/about': 'home', '/contact': 'home' };
+  var TAB_OF = { '/home': 'home', '/library': 'library', '/prices': 'library', '/law': 'law', '/tools': 'tools', '/agenda': 'tools', '/mahdar': 'tools', '/consult': 'consult', '/services': 'home', '/videos': 'home', '/about': 'home', '/contact': 'home' };
   var view = document.getElementById('view');
 
   function route() {
@@ -286,7 +288,7 @@
     window.scrollTo(0, 0);
     if (window.HAQ_AFTER && window.HAQ_AFTER[path]) window.HAQ_AFTER[path]();
     if (window.HAQ_REFRESH_INSTALL) window.HAQ_REFRESH_INSTALL();
-    document.title = (path === '/home' ? 'حقّك — مكتب الأستاذة أمل يحيى للمحاماة' : ({ '/library': 'المكتبة القانونية', '/prices': 'الأسعار والشراء', '/consult': 'حجز استشارة', '/tools': 'الأدوات', '/agenda': 'الأجندة القضائية', '/mahdar': 'دفتر المحضرين', '/law': 'قانون المحاماة', '/videos': 'اعرف حقك في دقيقة', '/about': 'من نحن', '/contact': 'تواصل معنا' }[path] || 'حقّك') + ' — حقّك');
+    document.title = (path === '/home' ? 'حقّك — مكتب الأستاذة أمل يحيى للمحاماة' : ({ '/library': 'المكتبة القانونية', '/prices': 'الأسعار والشراء', '/consult': 'حجز استشارة', '/services': 'الخدمات القانونية', '/tools': 'الأدوات', '/agenda': 'الأجندة القضائية', '/mahdar': 'دفتر المحضرين', '/law': 'قانون المحاماة', '/videos': 'اعرف حقك في دقيقة', '/about': 'من نحن', '/contact': 'تواصل معنا' }[path] || 'حقّك') + ' — حقّك');
   }
   window.HAQ_ROUTE = route;
   window.addEventListener('hashchange', route);
