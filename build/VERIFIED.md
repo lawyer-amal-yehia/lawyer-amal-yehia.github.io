@@ -67,3 +67,8 @@ Left out: م 551 — النصان مختلفان (فاهم قانون: «الن�
 ## 2026-12-18 promise / contractor materials / possessory pledge batch — double-sourced
 م 101 (الوعد بإبرام عقد: تعيين المسائل الجوهرية والمدة والشكل)، م 102 (الحكم يقوم مقام العقد عند نكل الواعد)، م 647 (المقاول يقدم عمله ورب العمل يقدم المادة)، م 649 (الحرص على المادة وأداء الحساب ورد الباقي ورد قيمة ما أتلفه)، م 1098 (سريان أحكام الرهن الرسمي على الرهن الحيازي)، م 1099 (على الراهن تسليم الشيء المرهون).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-19 easement / death-illness disposition / movable-sale resolution batch — double-sourced
+م 1015 (تعريف الارتفاق)، م 1016 (يكسب بعمل قانوني أو بالميراث، ولا يكسب بالتقادم إلا الظاهرة)، م 915 (الوصية تسري عليها الشريعة والقوانين)، م 916 (تصرف مرض الموت يعتبر مضافاً لما بعد الموت وتسري عليه أحكام الوصية، وإثبات الورثة بجميع الطرق)، م 457 (وقت استحقاق الثمن)، م 461 (فسخ بيع المنقولات دون إعذار إذا لم يدفع الثمن عند الميعاد واختار البائع).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+Note: library total had already grown to 235 from another batch (محضرين/نيابة/محكمة/شكاوى، 44 صيغة) before this batch.
