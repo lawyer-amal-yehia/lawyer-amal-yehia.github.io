@@ -72,3 +72,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 م 1015 (تعريف الارتفاق)، م 1016 (يكسب بعمل قانوني أو بالميراث، ولا يكسب بالتقادم إلا الظاهرة)، م 915 (الوصية تسري عليها الشريعة والقوانين)، م 916 (تصرف مرض الموت يعتبر مضافاً لما بعد الموت وتسري عليه أحكام الوصية، وإثبات الورثة بجميع الطرق)، م 457 (وقت استحقاق الثمن)، م 461 (فسخ بيع المنقولات دون إعذار إذا لم يدفع الثمن عند الميعاد واختار البائع).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
 Note: library total had already grown to 235 from another batch (محضرين/نيابة/محكمة/شكاوى، 44 صيغة) before this batch.
+
+## 2026-12-20 lease repairs / competing tenants / earnest money batch — double-sourced
+م 567 (صيانة العين المؤجرة والترميمات الضرورية على المؤجر)، م 568 (التأخر بعد الإعذار: ترخيص قضائي بإجراء الترميمات وخصم النفقات من الأجرة)، م 573 (تفضيل المستأجر السابق في وضع اليد عند تعدد الإيجار)، م 103 (العربون: من عدل ممن قبضه رد ضعفه).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
