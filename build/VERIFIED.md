@@ -76,3 +76,7 @@ Note: library total had already grown to 235 from another batch (محضرين/ن
 ## 2026-12-20 lease repairs / competing tenants / earnest money batch — double-sourced
 م 567 (صيانة العين المؤجرة والترميمات الضرورية على المؤجر)، م 568 (التأخر بعد الإعذار: ترخيص قضائي بإجراء الترميمات وخصم النفقات من الأجرة)، م 573 (تفضيل المستأجر السابق في وضع اليد عند تعدد الإيجار)، م 103 (العربون: من عدل ممن قبضه رد ضعفه).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-21 gift promise / government-act rent reduction / third-party interference batch — double-sourced
+م 490 (الوعد بالهبة لا ينعقد إلا بورقة رسمية)، م 488 (شكل الهبة)، م 574 (نقص الانتفاع بعمل جهة حكومية: فسخ أو إنقاص الأجرة)، م 575 (التعرض المادي من أجنبي: لا ضمان على المؤجر إلا إذا حرم المستأجر من الانتفاع بجسامة التعرض).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
