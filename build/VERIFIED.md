@@ -80,3 +80,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-21 gift promise / government-act rent reduction / third-party interference batch — double-sourced
 م 490 (الوعد بالهبة لا ينعقد إلا بورقة رسمية)، م 488 (شكل الهبة)، م 574 (نقص الانتفاع بعمل جهة حكومية: فسخ أو إنقاص الأجرة)، م 575 (التعرض المادي من أجنبي: لا ضمان على المؤجر إلا إذا حرم المستأجر من الانتفاع بجسامة التعرض).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-22 rent arrears / unauthorised alteration / hardship batch — double-sourced
+م 558 (تعريف الإيجار)، م 586 (وفاء الأجرة في مواعيدها)، م 579 (استعمال العين على النحو المتفق عليه)، م 580 (منع التغيير بغير إذن وإعادة الحالة والتعويض)، م 147 (العقد شريعة المتعاقدين والظروف الطارئة ورد الالتزام المرهق إلى الحد المعقول).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
