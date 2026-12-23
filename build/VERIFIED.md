@@ -84,3 +84,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-22 rent arrears / unauthorised alteration / hardship batch — double-sourced
 م 558 (تعريف الإيجار)، م 586 (وفاء الأجرة في مواعيدها)، م 579 (استعمال العين على النحو المتفق عليه)، م 580 (منع التغيير بغير إذن وإعادة الحالة والتعويض)، م 147 (العقد شريعة المتعاقدين والظروف الطارئة ورد الالتزام المرهق إلى الحد المعقول).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-23 tenant decorative repairs / tenant death / subletting ban batch — double-sourced
+م 582 (الترميمات التأجيرية على المستأجر)، م 567 (تمييز الضرورية عن التأجيرية)، م 601 (الإيجار لا ينتهي بالموت)، م 602 (إنهاء العقد إذا كان الإيجار بسبب حرفة المستأجر أو شخصه)، م 593 (حق التنازل والإيجار من الباطن ما لم يقض الاتفاق بغيره)، م 594 (منع أحدهما يقتضي منع الآخر).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
