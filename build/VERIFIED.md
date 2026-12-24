@@ -88,3 +88,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-23 tenant decorative repairs / tenant death / subletting ban batch — double-sourced
 م 582 (الترميمات التأجيرية على المستأجر)، م 567 (تمييز الضرورية عن التأجيرية)، م 601 (الإيجار لا ينتهي بالموت)، م 602 (إنهاء العقد إذا كان الإيجار بسبب حرفة المستأجر أو شخصه)، م 593 (حق التنازل والإيجار من الباطن ما لم يقض الاتفاق بغيره)، م 594 (منع أحدهما يقتضي منع الآخر).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-24 tenant insolvency / subtenant direct payment / fire batch — double-sourced
+م 603 (إعسار المستأجر: لا تحل الأجرة، وللمؤجر طلب الفسخ عند عدم تقديم تأمينات في ميعاد مناسب)، م 596 (المستأجر من الباطن يؤدي للمؤجر مباشرة ما في ذمته وقت الإنذار)، م 583 (العناية المعتادة ومسؤولية التلف)، م 584 (مسؤولية المستأجر عن الحريق إلا إذا أثبت سبباً لا يد له فيه).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
