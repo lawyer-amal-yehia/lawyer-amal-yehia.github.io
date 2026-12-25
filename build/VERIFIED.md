@@ -92,3 +92,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-24 tenant insolvency / subtenant direct payment / fire batch — double-sourced
 م 603 (إعسار المستأجر: لا تحل الأجرة، وللمؤجر طلب الفسخ عند عدم تقديم تأمينات في ميعاد مناسب)، م 596 (المستأجر من الباطن يؤدي للمؤجر مباشرة ما في ذمته وقت الإنذار)، م 583 (العناية المعتادة ومسؤولية التلف)، م 584 (مسؤولية المستأجر عن الحريق إلا إذا أثبت سبباً لا يد له فيه).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-25 company dissolution / lease enforceability / gift delivery batch — double-sourced
+م 529 (انتهاء الشركة بالانسحاب أو الإجماع على الحل)، م 530 (حل الشركة بحكم قضائي لعدم وفاء شريك أو لسبب آخر، وبطلان كل اتفاق مخالف)، م 604 (نفاذ الإيجار في حق من انتقلت إليه الملكية إذا كان له تاريخ ثابت سابق)، م 486 (تعريف الهبة)، م 493 (التزام الواهب بتسليم الشيء الموهوب).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
