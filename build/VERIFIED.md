@@ -96,3 +96,8 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-25 company dissolution / lease enforceability / gift delivery batch — double-sourced
 م 529 (انتهاء الشركة بالانسحاب أو الإجماع على الحل)، م 530 (حل الشركة بحكم قضائي لعدم وفاء شريك أو لسبب آخر، وبطلان كل اتفاق مخالف)، م 604 (نفاذ الإيجار في حق من انتقلت إليه الملكية إذا كان له تاريخ ثابت سابق)، م 486 (تعريف الهبة)، م 493 (التزام الواهب بتسليم الشيء الموهوب).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-26 simulation / partner liability for company debt / right of retention batch — double-sourced
+م 244 (الصورية: لدائني المتعاقدين والخلف الخاص حسن النية التمسك بالعقد المستتر وإثبات الصورية بجميع الوسائل)، م 505 (تعريف الشركة)، م 523 (مسئولية الشركاء عن ديون الشركة في أموالهم الخاصة وبطلان اتفاق الإعفاء)، م 524 (لا تضامن)، م 246 (الحق في الحبس)، م 247 (أحكام الحابس)، م 248 (انقضاء الحق في الحبس واسترداد الشيء).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+م 245 left out: fahmqanon marks its text incomplete in the available sources (Gazette text alone).
