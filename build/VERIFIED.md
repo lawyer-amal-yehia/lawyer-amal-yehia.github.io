@@ -101,3 +101,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 م 244 (الصورية: لدائني المتعاقدين والخلف الخاص حسن النية التمسك بالعقد المستتر وإثبات الصورية بجميع الوسائل)، م 505 (تعريف الشركة)، م 523 (مسئولية الشركاء عن ديون الشركة في أموالهم الخاصة وبطلان اتفاق الإعفاء)، م 524 (لا تضامن)، م 246 (الحق في الحبس)، م 247 (أحكام الحابس)، م 248 (انقضاء الحق في الحبس واسترداد الشيء).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
 م 245 left out: fahmqanon marks its text incomplete in the available sources (Gazette text alone).
+
+## 2026-12-27 loan disbursement / return of lent thing / partner expulsion batch — double-sourced
+م 538 (تعريف القرض)، م 539 (وجوب تسليم المقرض الشيء موضوع العقد)، م 635 (تعريف العارية)، م 642 (رد الشيء المعار)، م 643 (انتهاء العارية)، م 531 (فصل شريك مع بقاء الشركة بين الباقين).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
