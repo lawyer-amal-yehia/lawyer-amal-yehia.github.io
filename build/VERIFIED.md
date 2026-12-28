@@ -105,3 +105,8 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-27 loan disbursement / return of lent thing / partner expulsion batch — double-sourced
 م 538 (تعريف القرض)، م 539 (وجوب تسليم المقرض الشيء موضوع العقد)، م 635 (تعريف العارية)، م 642 (رد الشيء المعار)، م 643 (انتهاء العارية)، م 531 (فصل شريك مع بقاء الشركة بين الباقين).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-28 fiduciary self-purchase / partner's harmful activity / deceased partner's share batch — double-sourced
+م 479 (بطلان شراء النائب لنفسه أو باسم مستعار دون إذن القضاء)، م 521 (امتناع الشريك عن النشاط الضار وبذل العناية)، م 528 (انتهاء الشركة بالموت واستمرارها بين الباقين وتقدير نصيب الخارج يوم الحادث ودفعه نقداً).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+م 522 left out: sources disagree on one word (Gazette «المصروفات النافعة» / fahmqanon «المصروفات التافهة»).
