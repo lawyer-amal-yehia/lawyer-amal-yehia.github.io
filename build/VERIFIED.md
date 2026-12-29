@@ -110,3 +110,7 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 م 479 (بطلان شراء النائب لنفسه أو باسم مستعار دون إذن القضاء)، م 521 (امتناع الشريك عن النشاط الضار وبذل العناية)، م 528 (انتهاء الشركة بالموت واستمرارها بين الباقين وتقدير نصيب الخارج يوم الحادث ودفعه نقداً).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
 م 522 left out: sources disagree on one word (Gazette «المصروفات النافعة» / fahmqanon «المصروفات التافهة»).
+
+## 2026-12-29 defective works / partner's personal creditor / distribution after liquidation batch — double-sourced
+م 646 (تعريف المقاولة)، م 650 (التنفيذ المعيب: الإنذار ثم الفسخ أو الإسناد لمقاول آخر على النفقة)، م 525 (دائنو الشريك وأرباحه)، م 532 (طريقة التصفية والقسمة)، م 536 (قسمة أموال الشركة بعد استيفاء الدائنين).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
