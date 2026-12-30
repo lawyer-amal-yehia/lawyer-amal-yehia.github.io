@@ -114,3 +114,8 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 ## 2026-12-29 defective works / partner's personal creditor / distribution after liquidation batch — double-sourced
 م 646 (تعريف المقاولة)، م 650 (التنفيذ المعيب: الإنذار ثم الفسخ أو الإسناد لمقاول آخر على النفقة)، م 525 (دائنو الشريك وأرباحه)، م 532 (طريقة التصفية والقسمة)، م 536 (قسمة أموال الشركة بعد استيفاء الدائنين).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+
+## 2026-12-30 settlement scope / lease hardship termination / buyer compensation for unowned sale batch — double-sourced
+م 553 (انحسام المنازعات بالصلح)، م 554 (أثر الصلح الكاشف واقتصاره على الحقوق المتنازع فيها)، م 608 (إنهاء الإيجار لظروف خطيرة غير متوقعة والتعويض العادل)، م 466 (بيع ملك الغير)، م 468 (تعويض المشتري الجاهل).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+م 533 left out: sources contradict («تنتهي عند حل الشركة سلطة المديرين» في الجريدة / «تبقى» في فهم قانون).
