@@ -124,3 +124,8 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 م 655 (تسلم العمل واعتباره مسلماً بعد الإنذار الرسمي)، م 656 (استحقاق الأجرة عند التسلم)، م 471 (حظر شراء الحق المتنازع فيه وبطلان البيع)، م 557 (الصلح لا يتجزأ).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
 م 560 left out: Gazette OCR reads «لم يحزها» where fahmqanon reads «لم يجزها».
+
+## 2027-01-01 set-off / neighbourhood harm / abuse of right batch — double-sourced
+م 362 و363 (المقاصة)، م 807 (مضار الجوار)، م 5 (التعسف في استعمال الحق).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+Left out: م 715 (الجريدة تسقط كلمة «عزله»)، م 716 (الجريدة «يهمل» / فهم قانون «يمهل»)، مواد التأمين 747–751 (ملغاة بتعديل 2024)، م 417 (ملغاة وليست موضوع البيع بالتجربة).
