@@ -129,3 +129,8 @@ Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahm
 م 362 و363 (المقاصة)، م 807 (مضار الجوار)، م 5 (التعسف في استعمال الحق).
 Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
 Left out: م 715 (الجريدة تسقط كلمة «عزله»)، م 716 (الجريدة «يهمل» / فهم قانون «يمهل»)، مواد التأمين 747–751 (ملغاة بتعديل 2024)، م 417 (ملغاة وليست موضوع البيع بالتجربة).
+
+## 2027-01-02 usufruct misuse / sequestrator's return and account / moral damages — double-sourced
+م 988 (استعمال المنتفع وإنهاء حق الانتفاع)، م 729 و733 (الحراسة ورد الأموال والغلة)، م 222 (الضرر الأدبي).
+Sources agree: Official Gazette PDF (portal.eta.gov.eg, law-131-1948.pdf) + fahmqanon 131-1948/<n>.
+Left out: م 989 (الجريدة «لم تنشأ عن خطأ المنتفع» / فهم قانون «تنشأ عن خطأ المنتفع»)، م 315 و316 حوالة الدين (اختلاف لفظي بين المصدرين).
